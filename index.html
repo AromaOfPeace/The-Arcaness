@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Arcaness – Tarot readings at 2.50 € per question</title>
+<meta name="claude:search" content="Website for a personal tarot card reading service priced at 2.50 euros per question. Visitors get a free three-card spread, a free nine-card intensive reading on love, work or travel, a daily moon, zodiac and retrograde panel, a zodiac compatibility check and a destiny matrix calculator, then ask the arcaness questions at 2.50 euros each, see a live card and moon phase of the day, build a cart with a running total, and read the FAQ. Deep night-teal look with aqua, golden yellow, coral and crimson accents, inspired by a storybook tarot deck. Taking two or more different services earns 5% off with a promo code from the arcaness. The free intensive reading can be printed, saved or sent with its card names and summary.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b2d3b;--bg2:#103b4c;--panel:#164a5c;--line:#2f7f8e;--gold:#f5bd5a;--red:#e0483c;--text:#fff8ef;--muted:#bfe0dc;--lilac:#9fe5da;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.05rem/1.65 "DM Sans",system-ui,sans-serif;background-image:radial-gradient(ellipse at 50% -10%,#1a6a7c 0,transparent 58%),radial-gradient(ellipse at 100% 55%,#5e1a30 0,transparent 50%),radial-gradient(ellipse at 0% 100%,#7a3318 0,transparent 45%);background-attachment:fixed}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.1;margin:0;letter-spacing:.01em}
+h1{font-size:clamp(2.6rem,7vw,4.6rem)}h2{font-size:clamp(2rem,4.5vw,2.9rem);margin-bottom:.6rem}h3{font-size:1.5rem}
+p{margin:0 0 1rem}a{color:var(--lilac)}
+:focus-visible{outline:2px solid var(--lilac);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.4rem}
+section{padding:4.5rem 0}
+main>section.alt{background:rgba(5,25,35,.38)}
+main>section+section:not(#request){border-top:1px solid rgba(47,127,142,.4)}
+.eyebrow{display:inline-block;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem}
+.eyebrow::before{content:"✦ "}
+.lede{color:var(--muted);max-width:56ch}
+nav{position:sticky;top:0;z-index:20;background:rgba(11,45,59,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.5rem;letter-spacing:.06em;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:.6rem}
+nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;font-size:.95rem;align-items:center}
+nav ul a{color:var(--muted);text-decoration:none}nav ul a:hover{color:var(--text)}
+nav a.pill{background:var(--gold);color:#06232f;padding:.35rem 1rem;border-radius:999px;font-weight:500}
+nav a.pill:hover{color:#06232f;filter:brightness(1.08)}
+.cartbtn{display:inline-flex;align-items:center;gap:.55rem;padding:.4rem .95rem .4rem .8rem;border-radius:999px;border:1px solid var(--lilac);color:var(--lilac)!important;transition:background .2s}
+.cartbtn:hover{background:rgba(159,229,218,.12)}
+.cartbtn svg{width:20px;height:20px}
+.cartbtn .lbl{font-size:.92rem}
+.cnt{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--gold);color:#06232f;font-size:.75rem;font-weight:500;display:grid;place-items:center;line-height:1}
+.cnt.bump{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.35)}}
+@media(max-width:700px){nav ul{gap:.8rem}nav ul li:not(.keep){display:none}}
+.btn{display:inline-block;border:0;cursor:pointer;font:500 1rem "DM Sans",sans-serif;padding:.85rem 1.7rem;border-radius:999px;background:linear-gradient(135deg,#5fd6cb,#2fa5a8);color:#06232f;text-decoration:none;transition:transform .2s,box-shadow .2s,opacity .2s}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 28px rgba(47,176,173,.4)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.gold{background:linear-gradient(135deg,#ffd98a,#f5bd5a)}
+.btn.ghost{background:transparent;border:1px solid var(--lilac);color:var(--lilac)}
+.btn.ghost:hover{background:rgba(143,224,214,.1);box-shadow:none}
+.hero{text-align:center;padding:4.5rem 0 3.5rem}
+.hero p.lede{margin:1.2rem auto 0}
+.deck{display:flex;justify-content:center;gap:clamp(.6rem,3vw,1.6rem);margin:2.8rem 0 1rem;perspective:1100px}
+.card{width:clamp(92px,24vw,170px);aspect-ratio:235/440;position:relative;cursor:pointer;border:0;background:none;padding:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:nth-child(1){transform:rotate(-6deg) translateY(10px)}.card:nth-child(3){transform:rotate(6deg) translateY(10px)}
+.card:hover:not(.flipped){transform:translateY(-10px) rotate(0)}
+.card.flipped{transform:rotateY(180deg) translateY(-6px)}
+.face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--lilac);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;overflow:hidden}
+.back{background:radial-gradient(circle at 50% 50%,#fff3e3 0 20%,transparent 21%),repeating-linear-gradient(45deg,#7d2438 0 8px,#6c1d30 8px 16px);box-shadow:0 14px 40px rgba(5,25,35,.4)}
+.back::before{content:"";position:absolute;inset:8px;border:1px solid var(--gold);border-radius:9px}
+.front{transform:rotateY(180deg);background:linear-gradient(170deg,#fff3e3,#a9e3da);color:#0d3040;padding:.6rem;text-align:center}
+.front svg{width:58%;height:auto}.front b{font:600 clamp(.95rem,2.6vw,1.35rem)/1.1 "Cormorant Garamond",serif}
+.front i{font:italic 400 clamp(.7rem,1.8vw,.9rem) "Cormorant Garamond",serif}
+.front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reading{max-width:560px;margin:1.6rem auto 0;min-height:7.5rem}
+.reading h3{color:var(--lilac)}.reading p{color:var(--muted)}
+.hint{color:var(--muted);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;margin-top:2rem}
+.panel{background:linear-gradient(160deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:1.8rem;display:flex;flex-direction:column}
+.panel.main{position:relative;border-color:#f2894a;box-shadow:0 0 0 1px rgba(242,137,74,.25),0 20px 60px rgba(224,72,60,.3);animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 1px rgba(242,137,74,.6),0 20px 80px rgba(224,72,60,.55)}}
+.price{font:500 3.2rem/1 "Cormorant Garamond",serif;color:var(--gold);margin:.4rem 0 .2rem}
+.price small{font:400 1rem "DM Sans",sans-serif;color:var(--muted)}
+.panel ul{padding-left:1.1rem;color:var(--muted);margin:1rem 0 0}.panel li{margin-bottom:.4rem}
+.badge{display:inline-block;align-self:flex-start;font-size:.8rem;padding:.2rem .8rem;border-radius:999px;background:var(--red);color:#fff3e3;font-weight:500;margin-bottom:.6rem}
+.badge.pulse{background:linear-gradient(110deg,#e0483c 30%,#ffb199 50%,#e0483c 70%);background-size:240% 100%;animation:shine 2.2s linear infinite,pop 1.8s ease-in-out infinite}
+@keyframes shine{to{background-position:-240% 0}}
+@keyframes pop{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(224,72,60,.6)}50%{transform:scale(1.08);box-shadow:0 0 0 9px rgba(224,72,60,0)}}
+.steps{list-style:none;padding:0;margin:2rem 0 0;display:grid;gap:1.4rem;counter-reset:s}
+.steps li{display:grid;grid-template-columns:3rem 1fr;gap:1rem;align-items:start;counter-increment:s}
+.steps li::before{content:counter(s);width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--lilac);display:grid;place-items:center;font:500 1.3rem "Cormorant Garamond",serif;color:var(--lilac)}
+.steps h3{font-size:1.35rem;margin-bottom:.2rem}.steps p{color:var(--muted);margin:0}
+form{display:grid;gap:1.1rem;margin-top:2rem}
+label{display:grid;gap:.4rem;font-size:.95rem;color:var(--muted)}
+input,textarea{font:inherit;color:var(--text);background:rgba(8,35,48,.55);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;width:100%}
+input:focus,textarea:focus{border-color:var(--lilac);outline:none;box-shadow:0 0 0 3px rgba(143,224,214,.2)}
+textarea{min-height:130px;resize:vertical}
+.qty{display:flex;align-items:center;gap:1rem}
+.qty button{width:44px;height:44px;border-radius:50%;border:1px solid var(--lilac);background:transparent;color:var(--lilac);font-size:1.4rem;cursor:pointer}
+.qty button:hover{background:rgba(143,224,214,.12)}
+.qty output{font:500 1.8rem "Cormorant Garamond",serif;min-width:2ch;text-align:center}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1rem 0}
+.total strong{font:500 2.2rem "Cormorant Garamond",serif;color:var(--gold)}
+.result{display:none;background:var(--panel);border:1px solid var(--lilac);border-radius:14px;padding:1.2rem}
+.result.on{display:block}.result pre{white-space:pre-wrap;font:inherit;color:var(--text);margin:0 0 1rem}
+.acts{display:flex;gap:.8rem;flex-wrap:wrap}
+[hidden]{display:none!important}
+.buy{margin-top:auto;padding-top:1.4rem;display:grid;gap:.9rem}
+.buy .qty{gap:.8rem}.buy .qty button{width:38px;height:38px;font-size:1.2rem}.buy .qty output{font-size:1.5rem}
+.items{list-style:none;padding:0;margin:2rem 0 1.4rem;display:grid;gap:.8rem}
+.items li{display:grid;grid-template-columns:1fr auto auto;gap:1rem;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem}
+.items .q{display:flex;align-items:center;gap:.6rem}
+.items .q button{width:34px;height:34px;border-radius:50%;border:1px solid var(--lilac);background:transparent;color:var(--lilac);cursor:pointer;font-size:1.1rem}
+.items .pr{min-width:5ch;text-align:right;color:var(--lilac)}
+.co{display:grid;gap:1.1rem}
+#toast{position:fixed;left:50%;bottom:calc(1.4rem + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--lilac);color:#0d3040;padding:.7rem 1.3rem;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#request{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);z-index:40;background:var(--bg2);border-left:1px solid var(--line);transform:translateX(105%);transition:transform .3s;overflow-y:auto;padding:calc(1.2rem + env(safe-area-inset-top,0px)) 0 calc(1.2rem + env(safe-area-inset-bottom,0px));visibility:hidden}
+#request.open{transform:none;visibility:visible}
+#request .wrap{padding:0 1.3rem;max-width:none!important}
+#request h2{font-size:2rem}
+#ov{position:fixed;inset:0;background:rgba(5,25,35,.6);z-index:39;opacity:0;pointer-events:none;transition:.3s}
+#ov.on{opacity:1;pointer-events:auto}
+.x{float:right;background:none;border:0;color:var(--muted);font-size:2rem;line-height:1;cursor:pointer}
+.link{background:none;border:0;color:var(--lilac);font:inherit;cursor:pointer;text-decoration:underline;padding:0}
+.sumrows{display:grid;gap:.4rem}.sumrows>div{display:flex;justify-content:space-between;color:var(--muted)}
+.sumrows .total{color:var(--text);margin-top:.4rem}
+#nudge{margin:1rem 0;display:block}
+dialog{background:var(--bg2);color:var(--text);border:1px solid var(--lilac);border-radius:18px;padding:1.6rem;width:min(400px,92vw)}
+dialog::backdrop{background:rgba(5,25,35,.7)}
+dialog form{margin-top:1rem}
+.today{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;margin-top:2rem}
+.spread{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.6rem,2vw,1.4rem);margin-top:2rem;max-width:620px}
+.slot{perspective:900px}
+.sc{aspect-ratio:235/440;position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.sc.flipped{transform:rotateY(180deg)}
+.spread.shaking .slot:nth-child(odd) .sc{animation:sh1 .55s}
+.spread.shaking .slot:nth-child(even) .sc{animation:sh2 .55s}
+
+@keyframes sh1{0%,100%{transform:none}25%{transform:translate(-14px,-10px) rotate(-7deg)}50%{transform:translate(12px,6px) rotate(6deg)}75%{transform:translate(-6px,-4px) rotate(-3deg)}}
+@keyframes sh2{0%,100%{transform:none}25%{transform:translate(10px,8px) rotate(6deg)}50%{transform:translate(-12px,-10px) rotate(-6deg)}75%{transform:translate(5px,4px) rotate(3deg)}}
+.shcount{color:var(--gold);font:500 1.3rem "Cormorant Garamond",serif;align-self:center}
+.err{color:#f3b3d6;font-size:.9rem;min-height:1.2em}
+.datebig{color:var(--gold);font-weight:500}
+details{border-bottom:1px solid var(--line);padding:1.1rem 0}
+summary{cursor:pointer;font:500 1.35rem "Cormorant Garamond",serif;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--red);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin:.7rem 0 0;max-width:62ch}
+footer{border-top:1px solid var(--line);padding:2.5rem 0;color:var(--muted);font-size:.9rem;text-align:center}
+html,body{overflow-x:clip}
+button,a{-webkit-tap-highlight-color:transparent}
+@media(hover:none){.btn:hover:not(:disabled){transform:none;box-shadow:none}.cartbtn:hover{transform:none}}
+@media(max-width:700px){body{background-attachment:scroll}nav .wrap{padding:0 1rem}nav ul{gap:.7rem;font-size:.9rem}.logo{font-size:1.2rem;letter-spacing:.03em}.logo svg{width:18px;height:18px}section{padding:3.2rem 0}.hero{padding:3rem 0 2.5rem}.panel{padding:1.4rem}.price{font-size:2.8rem}.wrap{padding:0 1.1rem}.acts .btn{flex:1 1 150px;text-align:center}.buy .qty button{width:44px;height:44px}.items li{grid-template-columns:1fr auto}.items li>span:first-child{grid-column:1/-1}.items .q button{width:42px;height:42px}.items .pr{align-self:center}.spread{gap:.6rem}#request{width:100%;border-left:0}.shcount{flex-basis:100%;text-align:center}}
+@media(max-width:400px){.logo svg{display:none}nav ul{gap:.5rem}}
+#ispread{max-width:none;grid-template-columns:repeat(9,1fr);gap:.5rem}
+#ispread .slot{background:none;border:0;padding:0;cursor:pointer;position:relative;font:inherit;color:inherit;transition:transform .25s,opacity .25s}
+#ispread .slot:hover:not(:disabled){transform:translateY(-4px)}
+#ispread .slot.sel{transform:translateY(-8px)}
+#ispread .slot.sel .back{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 0 18px rgba(245,189,90,.6)}
+#ispread .slot.dim{opacity:.3}
+#ispread .slot:disabled{cursor:default}
+#ispread .face{border-radius:8px}
+#ispread .back::before{inset:4px;border-radius:5px}
+#ispread .front{padding:.2rem;gap:.2rem}
+#ispread .front b{font-size:clamp(.5rem,1.1vw,.8rem)}
+#ispread .front i{display:none}
+#ispread .front.lock svg{width:50%}
+#ispread.shaking .slot:nth-child(odd) .sc{animation:ish1 .5s}
+#ispread.shaking .slot:nth-child(even) .sc{animation:ish2 .5s}
+@keyframes ish1{0%,100%{transform:none}30%{transform:translate(-5px,-5px) rotate(-7deg)}65%{transform:translate(5px,3px) rotate(6deg)}}
+@keyframes ish2{0%,100%{transform:none}30%{transform:translate(5px,4px) rotate(7deg)}65%{transform:translate(-5px,-4px) rotate(-6deg)}}
+.pk{position:absolute;top:-8px;right:-5px;z-index:2;min-width:20px;height:20px;border-radius:999px;background:var(--gold);color:#06232f;font:500 .75rem "DM Sans",sans-serif;display:grid;place-items:center}
+@media(max-width:700px){#ispread{grid-template-columns:repeat(7,1fr);gap:.35rem}.pk{min-width:17px;height:17px;font-size:.65rem;top:-6px;right:-4px}}
+.topics{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.6rem}
+.topics button{font:500 1rem "DM Sans",sans-serif;padding:.6rem 1.4rem;border-radius:999px;border:1px solid var(--lilac);background:transparent;color:var(--lilac);cursor:pointer;transition:.2s}
+.topics button[aria-pressed=true]{background:var(--lilac);color:#06232f}
+.front.lock{background:linear-gradient(170deg,#164a5c,#0b2d3b);color:var(--gold)}
+.front.lock b{font-size:clamp(.8rem,2.2vw,1.05rem)}
+.lockbox{margin-top:1.4rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+.rd{margin-bottom:1.3rem}.rd h3{color:var(--lilac)}.rd p{margin:.3rem 0 0;color:var(--text)}
+@media(max-width:700px){.cartbtn{padding:.4rem .7rem}.cartbtn .lbl{display:none}}
+html{scroll-padding-top:calc(112px + env(safe-area-inset-top,0px))}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(11,45,59,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+nav{position:relative;top:auto;background:transparent;backdrop-filter:none;border-bottom:0;padding-top:0}
+.ticker{display:flex;align-items:center;background:linear-gradient(90deg,#5e1a30,#7d2438 50%,#5e1a30);border-bottom:1px solid rgba(245,189,90,.35);font-size:.88rem;overflow:hidden}
+.tk-label{flex:none;padding:.45rem .9rem;background:var(--gold);color:#06232f;font-weight:500;white-space:nowrap;position:relative;z-index:2}
+.tk-scroll{overflow:hidden;flex:1}
+.tk-track{display:flex;width:max-content;align-items:center;animation:tk 70s linear infinite;padding:.4rem 0}
+.tk-track>*{margin-right:1.2rem;flex:none}
+.ticker:hover .tk-track{animation-play-state:paused}
+@keyframes tk{to{transform:translateX(-50%)}}
+.tk-q{background:none;border:0;color:#fff3e3;font:inherit;cursor:pointer;padding:0;text-decoration:underline;text-decoration-color:rgba(255,243,227,.35);text-underline-offset:3px}
+.tk-q:hover{color:var(--gold)}.tk-dot{color:var(--gold)}
+.burger{width:42px;height:42px;border-radius:50%;border:1px solid var(--lilac);background:transparent;display:grid;place-content:center;gap:4px;cursor:pointer;padding:0}
+.burger span{display:block;width:18px;height:2px;border-radius:2px;background:var(--lilac)}
+.menu{position:fixed;top:0;left:0;bottom:0;width:min(350px,88vw);z-index:41;background:var(--bg2);border-right:1px solid var(--line);transform:translateX(-105%);transition:transform .3s;visibility:hidden;overflow-y:auto;padding:calc(1.2rem + env(safe-area-inset-top,0px)) 1.3rem calc(1.2rem + env(safe-area-inset-bottom,0px))}
+.menu.open{transform:none;visibility:visible}
+.menu .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem}
+.mi{display:flex;gap:.9rem;align-items:flex-start;padding:.85rem .6rem;border-radius:14px;text-decoration:none;color:var(--text)}
+.mi:hover{background:rgba(159,229,218,.08)}
+.mi .ic{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--lilac);display:grid;place-items:center;color:var(--lilac)}
+.mi b{display:block;font:500 1.25rem "Cormorant Garamond",serif}.mi small{color:var(--muted);line-height:1.35;display:block}
+.menu hr{border:0;border-top:1px solid var(--line);margin:1rem 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem;margin-top:2rem}
+.tile{display:flex;flex-direction:column;gap:.55rem;background:linear-gradient(160deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:1.6rem;text-decoration:none;color:var(--text);transition:transform .2s,border-color .2s}
+.tile:hover{transform:translateY(-4px);border-color:var(--lilac)}
+.tile p{color:var(--muted);margin:0}.tile .go{margin-top:auto;padding-top:.6rem;color:var(--lilac)}
+.tile .ic{width:46px;height:46px;border-radius:50%;border:1px solid var(--lilac);display:grid;place-items:center;font-size:1.4rem;color:var(--lilac)}
+.tag{align-self:flex-start;font-size:.75rem;padding:.15rem .7rem;border-radius:999px;background:rgba(245,189,90,.16);color:var(--gold)}
+.trust{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;margin-top:1.6rem;color:var(--muted);font-size:.92rem}.trust span::before{content:"✦ ";color:var(--gold)}
+.moonrow{display:flex;gap:1.2rem;align-items:center;margin-top:.8rem}.moonrow svg{flex:none}
+.sg{font:500 1.7rem "Cormorant Garamond",serif;color:var(--gold);margin:0 0 .3rem}
+.today .panel p{margin:0 0 .6rem}
+.note{margin-top:1.4rem;padding:1rem 1.2rem;border-left:3px solid var(--gold);background:rgba(245,189,90,.07);border-radius:0 12px 12px 0;color:var(--muted);max-width:70ch}
+.rd{display:flex;gap:1.1rem;align-items:flex-start;margin-bottom:1.5rem}
+.thumb{position:relative;width:96px;aspect-ratio:235/440;flex:none}
+.thumb .face{position:absolute;inset:0;transform:none;backface-visibility:visible;-webkit-backface-visibility:visible;border-radius:10px}
+.ask{margin-top:1.6rem;padding:1.2rem;border:1px dashed var(--gold);border-radius:14px;background:rgba(245,189,90,.06)}
+.ask h3{color:var(--gold);margin-bottom:.3rem}.ask .acts{align-items:center;margin-top:.8rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin:1.6rem 0 1.2rem}
+.bar{height:10px;border-radius:999px;background:rgba(5,25,35,.6);overflow:hidden;margin:.4rem 0 1rem}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold),#5fd6cb)}
+.mx{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:1.6rem;align-items:start}
+.mx svg{width:100%;height:auto}
+.fab{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:30;border:0;cursor:pointer;font:500 .95rem "DM Sans",sans-serif;padding:.75rem 1.2rem;border-radius:999px;background:linear-gradient(135deg,#ffd98a,#f5bd5a);color:#06232f;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+body.cartopen .fab{display:none}
+@media(max-width:700px){.two,.mx{grid-template-columns:1fr}.tk-label{font-size:.78rem;padding:.4rem .6rem}.tk-scroll{font-size:.82rem}.thumb{width:74px}.rd{gap:.8rem}html{scroll-padding-top:calc(104px + env(safe-area-inset-top,0px))}}
+@media(prefers-reduced-motion:reduce){.tk-scroll{overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.lft{display:flex;align-items:center;gap:.9rem}
+.burger{background:linear-gradient(135deg,#1b7083,#7d2438);border:1px solid rgba(159,229,218,.5);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.burger span{background:#fff8ef}
+.menu{background:linear-gradient(165deg,#1b7083 0%,#0f3a4b 48%,#521a33 100%);border-right:1px solid rgba(159,229,218,.3);box-shadow:20px 0 60px rgba(5,25,35,.45)}
+.mi{padding:.7rem .7rem;border:1px solid transparent;transition:background .2s,border-color .2s}
+.mi:hover{background:rgba(255,255,255,.08);border-color:rgba(159,229,218,.25)}
+.mi .ic{background:rgba(255,255,255,.08);border-color:rgba(245,189,90,.6);color:var(--gold)}
+.mi.act{background:rgba(255,255,255,.1);border-color:rgba(245,189,90,.5)}
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ml{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:1.1rem .7rem .3rem}
+main>section{display:none}main>section.on{display:block}main>section#request{display:block}
+nav ul a.act{color:var(--text);box-shadow:0 1px 0 var(--gold)}
+.sg{display:flex;align-items:center;gap:.6rem}.sig{flex:none}
+.zrow{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.6rem 0 0}
+.il{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:1.8rem}.il a{color:var(--lilac)}
+#ispread{grid-template-columns:repeat(7,1fr);max-width:820px;gap:.7rem}
+.thumb{width:130px}
+@media(max-width:700px){#ispread{grid-template-columns:repeat(5,1fr);gap:.45rem}.thumb{width:96px}}
+.rd .sig{margin-top:.2rem}
+.badge.gold{background:linear-gradient(110deg,#f5bd5a 30%,#fff7d6 50%,#f5bd5a 70%);background-size:240% 100%;color:#06232f;animation:shine 2.2s linear infinite,popg 1.8s ease-in-out infinite}.badge.gold::before{content:"✦ "}@keyframes popg{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(245,189,90,.65)}50%{transform:scale(1.08);box-shadow:0 0 0 9px rgba(245,189,90,0)}}
+.subnav{display:none;overflow-x:auto;gap:1.3rem;padding:.5rem 1rem;white-space:nowrap;border-top:1px solid rgba(47,127,142,.4);scrollbar-width:none}.subnav::-webkit-scrollbar{display:none}.subnav a{color:var(--muted);text-decoration:none;font-size:.92rem}.subnav a.act{color:var(--text);box-shadow:0 1px 0 var(--gold)}
+@media(max-width:900px){nav ul li:not(.keep){display:none}.subnav{display:flex}html{scroll-padding-top:calc(150px + env(safe-area-inset-top,0px))}}
+
+.announce{display:flex;gap:.5rem .8rem;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center;padding:.55rem 1rem;background:linear-gradient(90deg,#f5bd5a,#ffd98a 50%,#f5bd5a);color:#06232f;font-size:.92rem;line-height:1.4}
+.announce a{color:#06232f;font-weight:500}
+.an-tag{background:#06232f;color:var(--gold);padding:.1rem .65rem;border-radius:999px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.promo{padding:.6rem 0 .2rem}
+.promo .prow{display:flex;gap:.6rem}.promo .prow input{flex:1;text-transform:uppercase}
+.promo .prow .btn{padding:.6rem 1.2rem}
+.promo .hint{margin:.4rem 0 0}.promo .ok{color:var(--lilac)}
+.resbox{margin-top:1.6rem;padding:1.2rem;border:1px solid var(--lilac);border-radius:14px;background:rgba(159,229,218,.06)}
+.resbox h3{color:var(--lilac);margin-bottom:.3rem}
+.resbox label{margin:.9rem 0 .2rem}
+.resbox .acts{margin-top:.7rem}
+#printSheet{display:none}
+@media print{
+ @page{margin:16mm}
+ html{padding:0!important;background:#fff!important}
+ body>*:not(#printSheet){display:none!important}
+ body{background:#fff!important;background-image:none!important;color:#000!important}
+ #printSheet{display:block!important;font:12pt/1.55 Georgia,"Times New Roman",serif;color:#000}
+ #printSheet *{color:#000!important;background:none!important}
+ #printSheet h1{font:600 24pt Georgia,serif;margin:0 0 2pt}
+ #printSheet h2{font:600 15pt Georgia,serif;margin:16pt 0 6pt;border-bottom:1px solid #000;padding-bottom:3pt}
+ #printSheet .ps-sub{margin:0 0 6pt;font-size:11pt}
+ #printSheet ol{padding-left:1.3em;margin:0}#printSheet li{margin-bottom:4pt}
+ #printSheet ul{padding-left:1.3em}
+ #printSheet p{margin:0 0 8pt}
+ #printSheet .ps-foot{margin-top:18pt;font-size:10pt;border-top:1px solid #000;padding-top:6pt}
+ #printSheet .hint{font-size:10pt}
+}
+
+.orow{display:grid;grid-template-columns:1fr auto auto;gap:.8rem;align-items:center;padding:.5rem 0;border-bottom:1px solid rgba(47,127,142,.35)}
+.orow b{font:500 1.5rem "Cormorant Garamond",serif;color:var(--gold)}
+.orow .btn{padding:.4rem 1.1rem;font-size:.92rem}
+.osub{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:1.1rem 0 .1rem}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></symbol><symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="6" width="9" height="14" rx="1.5" transform="rotate(-10 7 13)"/><rect x="12" y="5" width="9" height="14" rx="1.5" transform="rotate(10 16 12)"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12Q12 4 22 12Q12 20 2 12z"/><circle cx="12" cy="12" r="2.6"/></symbol><symbol id="i-zod" viewBox="0 0 24 24"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></symbol><symbol id="i-matrix" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="M4 12L12 4l8 8-8 8z"/></symbol><symbol id="i-sky" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol><symbol id="i-price" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5a4 4 0 1 0 0 7M7 11h6M7 13.5h6"/></symbol><symbol id="i-how" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol><symbol id="i-faq" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></symbol></svg>
+<div class="announce" role="region" aria-label="Announcement"><span class="an-tag">Announcement</span><span>Take more than one service and get <strong>5% off</strong> your full order. Ask the arcaness for your promo code when you confirm your purchase. <a href="#pricing">See pricing</a></span></div>
+<header class="topbar">
+<div class="ticker" role="region" aria-label="Popular questions"><div class="tk-scroll"><div class="tk-track" id="tkTrack"></div></div></div>
+<nav><div class="wrap">
+  <div class="lft"><button class="burger" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button><a class="logo" href="#top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9fe5da" stroke-width="1.5"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>The Arcaness</a></div>
+  <ul>
+    <li><a href="#how">How it works</a></li><li><a href="#services">Explore</a></li><li><a href="#today">Today</a></li><li><a href="#about">About</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li>
+    <li class="keep"><a href="#request" id="cartBtn" class="cartbtn" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8.5h13l-1 10.2a1.5 1.5 0 0 1-1.5 1.3H8a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/><path d="M12 11.8l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z" stroke-width="1.1"/></svg><span class="lbl">Cart</span><span id="cc" class="cnt" hidden>0</span></a></li>
+  </ul>
+</div></nav>
+</header>
+<aside class="menu" id="menu" aria-hidden="true">
+<div class="mh"><span class="logo" style="font-size:1.4rem">The Arcaness</span><button class="x" id="menuClose" type="button" aria-label="Close menu" style="float:none">×</button></div>
+<a class="mi" href="#top"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg></span><span><b>Home</b><small>Start here</small></span></a><div class="ml">Readings</div><a class="mi" href="#tarot"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cards"/></svg></span><span><b>Tarot readings</b><small>Past, present and future, plus the free intensive reading</small></span></a><a class="mi" href="#zodiac"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zod"/></svg></span><span><b>Zodiac readings</b><small>Personal and compatibility, from 22 €</small></span></a><a class="mi" href="#matrix"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-matrix"/></svg></span><span><b>Destiny matrix chart readings</b><small>Full wheel, personal and compatibility</small></span></a><a class="mi" href="#today"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sky"/></svg></span><span><b>Today's sky</b><small>Moon, zodiac, planet, retrogrades</small></span></a><a class="mi" href="#pricing"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg></span><span><b>Love bundle · 111 €</b><small>Special offer, see pricing</small></span></a><div class="ml">Info</div><a class="mi" href="#pricing"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-price"/></svg></span><span><b>Pricing</b><small>Questions, readings and plans</small></span></a><a class="mi" href="#how"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-how"/></svg></span><span><b>How it works</b><small>Three simple steps</small></span></a><a class="mi" href="#about"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg></span><span><b>About</b><small>The arcaness</small></span></a><a class="mi" href="#faq"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-faq"/></svg></span><span><b>FAQ</b><small>Quick answers</small></span></a><a class="mi" href="#contact"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg></span><span><b>Contact</b><small>WhatsApp and Discord</small></span></a><div class="ml">Chat now</div><a class="mi" href="https://wa.me/21699438174" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg></span><span><b>WhatsApp</b><small>Message the arcaness directly</small></span></a><a class="mi" href="https://discord.com/users/513094230244327445" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg></span><span><b>Discord</b><small>urlocalspicynoodlesexpert</small></span></a>
+</aside>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <h1>A clear card for<br>a clear question</h1>
+  <p class="lede">Personal tarot readings, written for you and delivered within 24 hours. 2.50 € per question. Try a single card below to see how it feels.</p>
+  <div class="acts" style="justify-content:center;margin-top:1.6rem"><a class="btn gold" href="#spread">Draw a spread</a><a class="btn ghost" href="#how">How it works</a></div>
+  <div class="deck" id="deck" aria-label="Three face-down tarot cards. Choose one."></div>
+  <div class="reading" id="reading" aria-live="polite"><p class="hint">Take a breath, think of something on your mind, and choose a card.</p></div>
+  <button class="btn ghost" id="again" hidden>Draw another card</button>
+</div></section>
+
+<section id="how" class="alt"><div class="wrap">
+  <span class="eyebrow">Process</span>
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><div><h3>Send your question</h3><p>Use the cart, or contact the arcaness directly on Discord: <strong>urlocalspicynoodlesexpert</strong>. Open questions work best: “What should I focus on?” rather than yes or no.</p></div></li>
+    <li><div><h3>Pay 2.50 € per question</h3><p>You will receive payment details when I confirm your request. The reading begins once payment arrives.</p></div></li>
+    <li><div><h3>Receive your reading</h3><p>Within 24 hours you get the cards drawn and a written interpretation, sent to the contact you provided.</p></div></li>
+  </ol>
+  <p class="lede" style="margin-top:2rem">Prefer to talk first? Find the arcaness on Discord: <strong>urlocalspicynoodlesexpert</strong>.</p>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <span class="eyebrow">Choose your reading</span>
+  <h2>What would you like to explore?</h2>
+  <p class="lede">Every reading has its own page. Try a free taster, then ask the arcaness your own questions at 2.50 € each.</p>
+  <div class="grid" style="margin-top:2rem"><div class="panel main"><span class="badge pulse">Special offer</span><h3>Love bundle</h3><div class="price">111 €</div><ul><li>6 tarot questions, 3 of them free</li><li>Simple destiny matrix compatibility reading</li><li>Simple zodiac sign compatibility reading</li><li>Saves you over 30 € compared with ordering each one separately</li></ul><div class="buy"><button class="btn gold" type="button" data-bundle>Add the love bundle · 111 €</button></div></div><div class="panel"><h3>Not sure where to start?</h3><p class="lede" style="margin-top:.8rem">Begin with the free intensive reading: nine cards you choose yourself on love, work or travel. If it leaves you wanting clarity, ask the arcaness at 2.50 € per question.</p><div class="buy"><a class="btn" href="#intensive">Try the free reading</a></div></div></div><div class="tiles"><a class="tile" href="#tarot"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cards"/></svg></span><span class="tag">Free to try</span><h3>Tarot readings</h3><p>Past, present and future, plus a free nine-card intensive reading.</p><span class="go">Open tarot →</span></a><a class="tile" href="#zodiac"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zod"/></svg></span><span class="tag">Personal · Compatibility</span><h3>Zodiac readings</h3><p>Sun, Moon, Venus, Mars and Mercury. Readings from 22 €.</p><span class="go">Reveal my signs →</span></a><a class="tile" href="#matrix"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-matrix"/></svg></span><span class="tag">Full wheel</span><h3>Destiny matrix</h3><p>Your whole chart wheel, personal 50 € or compatibility 90 €.</p><span class="go">Calculate →</span></a><a class="tile" href="#today"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sky"/></svg></span><span class="tag">Updated daily</span><h3>Today's sky</h3><p>Card of the day, moon phase, zodiac, planet and retrogrades.</p><span class="go">See today →</span></a><a class="tile" href="#pricing"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-price"/></svg></span><span class="tag">From 2.50 €</span><h3>Pricing</h3><p>Questions, readings, bundle and subscriptions.</p><span class="go">See pricing →</span></a></div>
+  <div class="zrow"></div>
+  <div class="trust"><span>Answers within 24 hours</span><span>Private and personal</span><span>2.50 € per question</span><span>Plans from 70 € a week</span></div>
+</div></section>
+
+<section id="today" class="alt"><div class="wrap">
+  <span class="eyebrow">Daily sky</span>
+  <h2>Today</h2>
+  <p class="lede"><span class="datebig" id="tdate"></span><br>Your card, the moon and the sky for the day. It follows your local date and changes at midnight.</p>
+  <div class="today">
+    <div class="panel"><h3>Card of the day</h3><div id="daily" style="margin-top:.8rem"></div></div>
+    <div class="panel"><h3>The moon tonight</h3><div class="moonrow"><div id="moonsvg"></div><div><div class="price" id="moon" style="font-size:2rem;margin:0"></div><p class="lede" id="moonsub" style="margin:.4rem 0 0"></p></div></div></div>
+  </div>
+  <div class="today" style="margin-top:1.2rem">
+    <div class="panel"><h3>Zodiac of the day</h3><div id="zod" style="margin-top:.8rem"></div></div>
+    <div class="panel"><h3>Planet of the day</h3><div id="pod" style="margin-top:.8rem"></div></div>
+    <div class="panel"><h3>Retrogrades today</h3><div id="retro" style="margin-top:.8rem"></div></div>
+  </div>
+  <p class="hint" style="margin-top:1rem">The moon phase and moon sign are calculated for your date and time. Retrograde dates cover 2026 to early January 2027 and can differ by a day depending on timezone. For reflection and entertainment.</p>
+  <div class="ask"><h3>What does today mean for you?</h3><p class="lede" style="margin:0">The sky is the same for everyone, but your question is personal. Ask the arcaness for a reading that fits your situation.</p><div class="acts"><button class="btn gold" type="button" id="todayAsk">Ask about today · 2.50 €</button></div></div>
+</div></section>
+
+<section id="spread"><div class="wrap">
+  <span class="eyebrow">Tarot readings</span>
+  <h2>Past, present and future</h2>
+  <p class="hint"><a href="#intensive">Skip to the free intensive reading ↓</a></p>
+  <p class="lede">Think of a question, then shuffle the deck as many times as feels right. When you sense it is time, stop and confirm to reveal your three cards: what shaped it, where you stand, and what is opening up.</p>
+  <div class="spread" id="spread3"></div>
+  <div class="acts" style="margin-top:1.6rem"><button class="btn" type="button" id="shuffle">Shuffle</button><button class="btn gold" type="button" id="confirm" disabled>Stop and confirm</button><span class="shcount" id="shcount" aria-live="polite">Shuffled 0 times</span></div>
+  <div class="panel" id="sptext" style="margin-top:1.4rem" aria-live="polite"><p class="hint" style="margin:0">Press Shuffle as often as you like, then Stop and confirm.</p></div>
+</div></section>
+
+<section id="intensive" class="alt"><div class="wrap">
+  <span class="eyebrow">Free · Deep reading</span>
+  <h2>The intensive reading</h2>
+  <p class="lede">A free nine-card reading on love, work or travel. Choose a topic, shuffle the deck as many times as feels right, then pick 9 of the 21 cards yourself. Every card is read in its own position, followed by overall advice and guidance.</p>
+  <div class="note">A fair note: this is a self-guided reading, good for testing your intuition and seeing how you react to the cards. It will not be the same as talking to the arcaness, who reads your exact situation and answers your questions. If your reading leaves you wanting clarity, you can ask the arcaness for 2.50 € per question.</div>
+  <div class="topics" id="topics" role="group" aria-label="Choose a topic"><button type="button" data-t="love" aria-pressed="true">Love</button><button type="button" data-t="work" aria-pressed="false">Work</button><button type="button" data-t="travel" aria-pressed="false">Travel</button></div>
+  <div class="spread" id="ispread"></div>
+  <div class="acts" style="margin-top:1.6rem"><button class="btn" type="button" id="ishuffle">Shuffle</button><button class="btn gold" type="button" id="iconfirm" disabled>Stop and pick cards</button><span class="shcount" id="ishcount" aria-live="polite">Shuffled 0 times</span></div>
+  <div class="panel" id="isptext" style="margin-top:1.4rem" aria-live="polite"><p class="hint" style="margin:0">Pick a topic, shuffle as often as you like, then press Stop and pick cards.</p></div>
+</div></section>
+
+<section id="zodiac"><div class="wrap">
+  <span class="eyebrow">Zodiac</span>
+  <h2>Zodiac readings</h2>
+  <p class="lede">Your Sun sign is only one layer. Enter a birth date as dd/mm/yy to see your Sun, Moon, Venus, Mars and Mercury signs, or add a second date to see how two charts fit together, with a percentage built from all of them. Then choose a written reading. Personal: 22 €, 77 € or 111 €. Compatibility: 44 €, 99 € or 133 €.</p>
+  <div class="zrow"></div>
+  <div class="topics" id="ztopics" role="group" aria-label="Reading type"><button type="button" data-z="me" aria-pressed="true">Personal</button><button type="button" data-z="pair" aria-pressed="false">Compatibility</button></div>
+  <div class="two"><label>Your birth date (dd/mm/yy)<input id="z1" inputmode="numeric" placeholder="dd/mm/yy" autocomplete="off"></label><label id="z2wrap" hidden>Their birth date (dd/mm/yy)<input id="z2" inputmode="numeric" placeholder="dd/mm/yy" autocomplete="off"></label></div>
+  <button class="btn" type="button" id="zgo">Reveal my signs</button>
+  <div class="panel" id="zout" style="margin-top:1.4rem" aria-live="polite" hidden></div>
+</div></section>
+
+<section id="matrix" class="alt"><div class="wrap">
+  <span class="eyebrow">Destiny matrix</span>
+  <h2>Destiny matrix chart readings</h2>
+  <p class="lede">The destiny matrix turns your birth date into numbers from 1 to 22, each linked to a major arcana, laid out on a full wheel. Choose personal or compatibility, enter the date(s) as dd/mm/yy and see your whole chart. The main points are explained here. The full written reading is 50 € (personal) or 90 € (compatibility).</p>
+  <div class="topics" id="mtopics" role="group" aria-label="Reading type"><button type="button" data-m="me" aria-pressed="true">Personal</button><button type="button" data-m="pair" aria-pressed="false">Compatibility</button></div>
+  <div class="two"><label>Your birth date (dd/mm/yy)<input id="m1" inputmode="numeric" placeholder="dd/mm/yy" autocomplete="off"></label><label id="m2wrap" hidden>Their birth date (dd/mm/yy)<input id="m2" inputmode="numeric" placeholder="dd/mm/yy" autocomplete="off"></label></div>
+  <button class="btn" type="button" id="mgo">Calculate my matrix</button>
+  <div class="panel" id="mout" style="margin-top:1.4rem" aria-live="polite" hidden></div>
+</div></section>
+
+<section id="pricing" class="alt"><div class="wrap">
+  <span class="eyebrow">Pricing</span>
+  <h2>Services pricing</h2>
+  <p class="lede">Pay per question, or choose a subscription for regular sessions. Add what you want to the cart, then send your order on WhatsApp or Discord.</p>
+  <div class="note"><strong>Announcement:</strong> if you take more than one service (for example a zodiac reading and a destiny matrix, or questions plus a subscription), you get <strong>5% off the full price</strong>. When you confirm your purchase with the arcaness you receive a promo code. Enter it in your cart to see the discount.</div>
+  <div class="grid" style="margin-bottom:0"><div class="panel main"><span class="badge pulse">Special offer</span><h3>Love bundle</h3><div class="price">111 €</div><ul><li>6 tarot questions, 3 of them free</li><li>Simple destiny matrix compatibility reading</li><li>Simple zodiac sign compatibility reading</li><li>Saves you over 30 € compared with ordering each one separately</li></ul><div class="buy"><button class="btn gold" type="button" data-bundle>Add the love bundle · 111 €</button></div></div></div>
+  <div class="grid">
+    <div class="panel">
+      <h3>Single question</h3>
+      <div class="price">2.50 €<small> / question</small></div>
+      <ul><li>A three-card spread for your question</li><li>Written interpretation, in plain language</li><li>Delivered within 24 hours</li></ul>
+      <div class="buy"><div class="qty"><button type="button" id="sq-minus" aria-label="Fewer questions">−</button><output id="sqn" aria-live="polite">1</output><button type="button" id="sq-plus" aria-label="More questions">+</button></div><button class="btn" type="button" id="add-single">Add to cart · 2.50 €</button></div>
+    </div>
+    <div class="panel">
+      <h3>Weekly subscription</h3>
+      <div class="price">€70<small> / week</small></div>
+      <ul><li>1 hour of readings per day</li><li>3 days a week (weekends off)</li><li>Up to 14 hours weekly</li></ul>
+      <div class="buy"><button class="btn" type="button" data-add="weekly">Add to cart</button></div>
+    </div>
+    <div class="panel main">
+      <span class="badge pulse">Best value</span>
+      <h3>Monthly subscription</h3>
+      <div class="price">€250<small> / month</small></div>
+      <ul><li>1 hour of readings per day</li><li>30 days of access (weekends off)</li><li>Up to 60 hours monthly</li><li>Saves €30 versus four weekly plans</li></ul>
+      <div class="buy"><button class="btn" type="button" data-add="monthly">Add to cart</button></div>
+    </div>
+  </div>
+  <div class="grid"><div class="panel" id="pr-zodiac"><h3>Zodiac readings</h3><p class="hint" style="margin:.3rem 0 0">Sun, Moon, Venus, Mars and Mercury, written for you.</p><div class="osub">Personal</div><div class="orow"><span>Simple+</span><b>22 €</b><button class="btn" type="button" data-add="zp1" aria-label="Add Simple+ to cart">Add</button></div><div class="orow"><span>Detailed++</span><b>77 €</b><button class="btn" type="button" data-add="zp2" aria-label="Add Detailed++ to cart">Add</button></div><div class="orow"><span>Complete+++</span><b>111 €</b><button class="btn" type="button" data-add="zp3" aria-label="Add Complete+++ to cart">Add</button></div><div class="osub">Compatibility</div><div class="orow"><span>Simple+</span><b>44 €</b><button class="btn" type="button" data-add="zc1" aria-label="Add Simple+ to cart">Add</button></div><div class="orow"><span>Detailed++</span><b>99 €</b><button class="btn" type="button" data-add="zc2" aria-label="Add Detailed++ to cart">Add</button></div><div class="orow"><span>Complete+++</span><b>133 €</b><button class="btn" type="button" data-add="zc3" aria-label="Add Complete+++ to cart">Add</button></div><div class="buy"><a class="btn ghost" href="#zodiac">Try the free sign calculator</a></div></div><div class="panel" id="pr-matrix"><h3>Destiny matrix</h3><p class="hint" style="margin:.3rem 0 0">Full wheel with the main points explained.</p><div class="osub">Written reading</div><div class="orow"><span>Personal</span><b>50 €</b><button class="btn" type="button" data-add="mxp" aria-label="Add Personal to cart">Add</button></div><div class="orow"><span>Compatibility</span><b>90 €</b><button class="btn" type="button" data-add="mxc" aria-label="Add Compatibility to cart">Add</button></div><div class="buy"><a class="btn ghost" href="#matrix">Try the free matrix calculator</a></div></div></div>
+  <div class="grid">
+    <div class="panel"><h3>What suits it best</h3><ul><li>Decisions you are weighing</li><li>Relationships and communication</li><li>Work, study and direction</li><li>Moments when you need perspective</li></ul></div>
+    <div class="panel"><h3>What it is not</h3><p class="lede" style="margin-top:.8rem">Tarot is a tool for reflection. Readings are not a substitute for medical, legal or financial advice, and they do not promise outcomes.</p></div>
+  </div>
+</div></section>
+
+<section id="request"><div class="wrap" style="max-width:700px">
+  <button class="x" id="close" type="button" aria-label="Close cart">×</button><h2 id="ctitle">Your cart</h2>
+  <form id="form" novalidate>
+    <p class="hint" id="empty">Your cart is empty. Add a reading or a subscription from the pricing section.</p>
+    <div id="step1" hidden><ul class="items" id="items"></ul><div id="pslot1"><div class="promo" id="promoBox"><span class="hint" style="display:block;margin:0 0 .4rem">Promo code</span><div class="prow"><input id="promo" placeholder="Enter your code" autocomplete="off" autocapitalize="characters" aria-label="Promo code"><button type="button" class="btn ghost" id="promoBtn">Apply</button></div><p class="hint" id="promoMsg" role="status"></p></div></div><div id="sum1"></div><button type="button" class="btn" id="go" style="width:100%">Go to checkout</button></div>
+    <div class="co" id="checkout" hidden><button type="button" class="link" id="back" style="justify-self:start">Back to cart</button>
+    <label>Your name<input id="name" autocomplete="given-name" required></label>
+    <label id="qwrap" hidden>Your question(s) and details<textarea id="q" placeholder="One question per line. For zodiac, destiny matrix or the love bundle, add the birth date(s) (dd/mm/yy)."></textarea></label>
+    <div id="pslot2"></div><div id="sum2"></div><p class="hint" style="margin:0">Pressing a button below opens a chat with your order already written.</p>
+    <div class="err" id="err" role="alert"></div>
+    <div class="acts"><button class="btn" type="button" id="wa">Message on WhatsApp</button><button class="btn ghost" type="button" id="dc">Message on Discord</button></div>
+    </div>
+  </form>
+  <div class="result" id="result" style="margin-top:1.4rem"><pre id="out"></pre><p class="hint" id="note" style="margin:0"></p></div>
+</div></section>
+
+<section id="about"><div class="wrap" style="max-width:760px">
+  <span class="eyebrow">Story</span>
+  <h2>About the arcaness</h2>
+  <p class="lede">The Arcaness is an independent tarot reading service. Each reading is drawn and written personally, with the cards used as a way to look at a question from a new angle. You get plain language, not vague mystery, and nothing is predicted as certain.</p>
+  <p class="lede">Your questions are private. Ask what is on your mind, big or small.</p>
+</div></section>
+
+<section id="faq" class="alt"><div class="wrap" style="max-width:760px">
+  <span class="eyebrow">Help</span>
+  <h2>Questions</h2>
+  <details><summary>How long does a reading take?</summary><p>Most readings arrive within 24 hours of confirmed payment. Larger batches of questions may take a little longer, and I will tell you if so.</p></details>
+  <details><summary>Which deck do you use?</summary><p>A standard 78-card deck, Major and Minor Arcana, with each card read in context with the others in the spread.</p></details>
+  <details><summary>Is the intensive reading really free?</summary><p>Yes. Choose love, work or travel, shuffle 21 cards and pick nine yourself. You get a reading for every card plus overall advice, at no cost. It is a way to test your intuition and see how the cards speak to you.</p></details>
+  <details><summary>How do clarity questions work?</summary><p>If your reading raises something you want to understand better, add clarity questions to your cart (2.50 € each) and send the order. Your nine cards are included in the message, so the arcaness reads exactly what you drew and answers within 24 hours of confirmed payment.</p></details>
+  <details><summary>Can I get readings on my zodiac match or destiny matrix?</summary><p>Yes. Use the free tasters, then ask your questions about them at 2.50 € each, or choose a weekly or monthly plan if you want longer sessions.</p></details>
+  <details><summary>Is there a discount for more than one service?</summary><p>Yes. If you take two or more different services, you get 5% off the full price. Different means different kinds of reading, for example questions plus a zodiac reading. Several questions alone count as one service. You receive a promo code when you confirm your purchase with the arcaness, and you enter it in the cart.</p></details>
+  <details><summary>Can I ask about anything?</summary><p>Yes. You can ask anything you like.</p></details>
+  <details><summary>Is my question kept private?</summary><p>Yes. Your questions and the readings are only shared between you and me.</p></details>
+  <details><summary>Do I need to believe in tarot?</summary><p>No. Many people use the cards as a structured way to think through a question. Come curious and see what it brings up.</p></details>
+</div></section>
+<section id="contact"><div class="wrap" style="max-width:760px"><span class="eyebrow">Contact</span><h2>Talk to the arcaness</h2><p class="lede">Send your order, ask a question or just say hello. Messages are private and answered personally.</p><div class="acts" style="margin-top:1.4rem"><a class="btn" href="https://wa.me/21699438174" target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" href="https://discord.com/users/513094230244327445" target="_blank" rel="noopener">Discord: urlocalspicynoodlesexpert</a></div></div></section>
+</main>
+
+<footer><div class="wrap">The Arcaness · Readings for reflection and entertainment · 2.50 € per question</div></footer>
+<button class="fab" id="fab" type="button">Ask a question · 2.50 €</button><div id="toast" role="status"></div><div id="ov"></div><div id="printSheet" aria-hidden="true"></div>
+
+<script>
+const WA="21699438174",DC="urlocalspicynoodlesexpert";
+const G={
+ star:'<polygon points="50,8 61,38 93,38 67,57 77,89 50,69 23,89 33,57 7,38 39,38"/>',
+ moon:'<path d="M70 50A30 30 0 1 1 42 20a24 24 0 0 0 28 30z"/>',
+ sun:'<circle cx="50" cy="50" r="17"/><path d="M50 8v16M50 76v16M8 50h16M76 50h16M20 20l11 11M69 69l11 11M80 20L69 31M31 69L20 80"/>',
+ wheel:'<circle cx="50" cy="50" r="32"/><circle cx="50" cy="50" r="6"/><path d="M50 18v64M18 50h64M27 27l46 46M73 27L27 73"/>',
+ eye:'<path d="M8 50Q50 12 92 50Q50 88 8 50z"/><circle cx="50" cy="50" r="12"/>',
+ cup:'<path d="M28 24h44v14a22 22 0 0 1-44 0zM50 60v20M34 82h32"/>',
+ key:'<circle cx="38" cy="36" r="16"/><path d="M50 48l32 32M68 66l8-8M76 74l8-8"/>',
+ scale:'<path d="M50 14v68M24 82h52M20 30h60M20 30l-10 28a12 12 0 0 0 20 0zM80 30l-10 28a12 12 0 0 0 20 0z"/>',
+ lemn:'<path d="M20 50c0-24 24-24 30 0s30 24 30 0c0-24-24-24-30 0s-30 24-30 0z"/>',
+ crown:'<path d="M18 72l-5-42 23 20 14-30 14 30 23-20-5 42zM22 84h56"/>',
+ tower:'<path d="M36 90V42h28v48M30 42h40l-4-14H34zM50 8l-7 14h14z"/>',
+ hang:'<path d="M18 12h64M50 12v26M38 38h24l-3 28H41zM45 66l-8 24M55 66l8 24"/>',
+ death:'<path d="M54 10v82M54 10c22 0 34 14 30 32M54 10c-10 4-16 12-14 22"/>'
+};
+const IMG={fool:"fool.PNG",magician:"magician.PNG",highpriestess:"highpriestess.PNG",empress:"empress.PNG",lovers:"lovers.PNG",strength:"strength.PNG",hermit:"hermit.PNG",wheeloffortune:"wheeloffortune.PNG",justice:"justice.PNG",temperance:"temperance.PNG",star:"star.PNG",sun:"sun.PNG",world:"world.PNG"};
+const CARDS=[
+ ["The Fool","new beginnings","star","A fresh start asks for trust more than certainty. You do not need the whole map, only the willingness to take the first step with open eyes.","fool"],
+ ["The Magician","skill and intent","key","You already hold the tools you need. This card points to focus: decide what you want, then act on it with intention.","magician"],
+ ["The High Priestess","intuition","moon","Quiet knowledge is speaking. Before acting, give yourself room to listen to what you already sense but have not said aloud.","highpriestess"],
+ ["The Empress","nourishment","cup","Growth comes through care. Invest in what sustains you, whether that is a relationship, a project or your own rest.","empress"],
+ ["The Lovers","choice and alignment","lemn","A decision tied to your values is near. Choose what you can stand behind, not what is simply easiest.","lovers"],
+ ["Strength","gentle courage","sun","Patience is the stronger path here. Meeting the situation calmly will achieve more than force.","strength"],
+ ["The Hermit","reflection","eye","Step back and look inward. Solitude now is not withdrawal, it is how you find your own answer.","hermit"],
+ ["Wheel of Fortune","change in motion","wheel","Cycles are turning. What feels stuck is about to shift, so stay flexible and ready to adapt.","wheeloffortune"],
+ ["Justice","clarity and balance","scale","Honest weighing of the facts brings a fair result. Be clear about cause and effect, and own your part.","justice"],
+ ["Temperance","harmony","cup","Blend rather than choose extremes. Steady, moderate effort restores balance over time.","temperance"],
+ ["The Star","hope","star","After difficulty comes renewal. Allow yourself to hope again and move toward what restores you.","star"],
+ ["The Sun","clarity and joy","sun","Things become visible and warm. Success, honesty and simple happiness are supported now.","sun"],
+ ["The World","completion","wheel","A cycle is closing well. Celebrate how far you have come, and let this sense of wholeness carry you into what you begin next.","world"],
+ ["The Emperor","structure","crown","Stability comes from clear boundaries and steady leadership. Build a solid structure and take responsibility for what is yours."],
+ ["The Hierophant","tradition and guidance","key","Established wisdom has something to teach you. Learn from a mentor or a tried method before you break the rules."],
+ ["The Chariot","drive and direction","wheel","Willpower pulls opposing forces in one direction. Stay focused, keep control and move forward with determination."],
+ ["The Hanged Man","pause and new view","hang","Stopping is part of the progress. Let go of control for now and look at the situation from a different angle."],
+ ["Death","endings and renewal","death","Something is ending to make room for what is next. Release what has run its course, and renewal follows."],
+ ["The Devil","attachment","lemn","Notice what binds you: habits, fears or people. Seeing the chain clearly is the first step to loosening it."],
+ ["The Tower","sudden change","tower","Something unstable falls away suddenly. It is unsettling, but what remains is honest and can be rebuilt on firmer ground."],
+ ["The Moon","uncertainty and dreams","moon","Not everything is clear yet. Move gently, trust your intuition and avoid big conclusions until the fog lifts."]
+];
+["emperor","hierophant","chariot","hangedman","death","devil","tower","moon"].forEach((k,i)=>{CARDS[13+i][4]=k});
+Object.assign(IMG,{emperor:"emperor.PNG",hierophant:"hierophant.PNG",chariot:"chariot.PNG",hangedman:"hangedman.PNG",death:"death.PNG",devil:"devil.PNG",tower:"tower.PNG",moon:"moon.PNG"});
+const svg=k=>`<svg viewBox="0 0 100 100" fill="none" stroke="#0d3040" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${G[k]}</svg>`;
+function imgFail(i){const c=CARDS.find(x=>x[0]===i.alt);i.outerHTML=c?svg(c[2])+'<b>'+c[0]+'</b><i>'+c[1]+'</i>':''}
+const face=c=>(c[4]&&IMG[c[4]])?'<img src="'+IMG[c[4]]+'" alt="'+c[0]+'" onerror="imgFail(this)" style="object-fit:'+'fill'+'">':svg(c[2])+'<b>'+c[0]+'</b><i>'+c[1]+'</i>';
+const $=id=>document.getElementById(id);
+const deck=$('deck'),reading=$('reading'),again=$('again');
+let drawn=false,last=-1;
+function build(){
+  deck.innerHTML='';drawn=false;again.hidden=true;
+  reading.innerHTML='<p class="hint">Take a breath, think of something on your mind, and choose a card.</p>';
+  for(let i=0;i<3;i++){
+    const b=document.createElement('button');b.className='card';b.setAttribute('aria-label','Card '+(i+1));
+    b.innerHTML='<span class="face back"></span><span class="face front"></span>';
+    b.onclick=()=>draw(b);deck.appendChild(b);
+  }
+}
+function draw(el){
+  if(drawn)return;drawn=true;
+  let n;do{n=Math.floor(Math.random()*CARDS.length)}while(n===last);last=n;
+  const c=CARDS[n];
+  el.querySelector('.front').innerHTML=face(c);
+  el.classList.add('flipped');
+  [...deck.children].forEach(x=>{if(x!==el)x.style.opacity='.45'});
+  setTimeout(()=>{reading.innerHTML=`<h3>${c[0]}</h3><p>${c[3]}</p><p><a href="#pricing">Ask a full question about this</a></p>`;again.hidden=false},600);
+}
+again.onclick=build;build();
+
+const PRICES={single:2.5,weekly:70,monthly:250,clarity:2.5,zp1:22,zp2:77,zp3:111,zc1:44,zc2:99,zc3:133,mxp:50,mxc:90,bundle:111},NAME={single:'Single question',weekly:'Weekly subscription',monthly:'Monthly subscription',clarity:'Clarity question (my reading)',zp1:'Zodiac personal reading: Simple+',zp2:'Zodiac personal reading: Detailed++',zp3:'Zodiac personal reading: Complete+++',zc1:'Zodiac compatibility reading: Simple+',zc2:'Zodiac compatibility reading: Detailed++',zc3:'Zodiac compatibility reading: Complete+++',mxp:'Destiny matrix: personal reading',mxc:'Destiny matrix: compatibility reading',bundle:'Love bundle (6 questions, 3 free, + matrix + zodiac compatibility)'};
+const cart=Object.fromEntries(Object.keys(PRICES).map(k=>[k,0]));let sq=1;
+const notes={};const NT=()=>{const l=Object.keys(notes).filter(k=>cart[k]>0).map(k=>notes[k]);return l.length?'\n\nDetails:\n'+l.join('\n'):''};
+function buyItem(k,note){cart[k]=1;notes[k]=note;step=2;render();openCart()}
+document.querySelectorAll('[data-bundle]').forEach(b=>b.onclick=()=>{cart.bundle=1;step=2;render();openCart()});
+const fmt=v=>(Number.isInteger(v)?v:v.toFixed(2))+' €';
+const sum=()=>Object.keys(cart).reduce((s,k)=>s+cart[k]*PRICES[k],0);
+/* Promo: 5% off the full price when 2+ different services are in the cart. Change the code here. */
+const PROMO_CODE='MOONVEIL5',PROMO_RATE=.05;
+const GROUPS={single:'q',clarity:'q',weekly:'weekly',monthly:'monthly',zp1:'zp',zp2:'zp',zp3:'zp',zc1:'zc',zc2:'zc',zc3:'zc',mxp:'mxp',mxc:'mxc',bundle:'bundle'};
+const needsDet=()=>['zp1','zp2','zp3','zc1','zc2','zc3','mxp','mxc'].some(k=>cart[k]>0&&!notes[k]);
+let promoOK=false;
+const svcCount=()=>new Set(Object.keys(cart).filter(k=>cart[k]>0).map(k=>GROUPS[k])).size;
+const disc=()=>promoOK&&svcCount()>=2?Math.round(sum()*PROMO_RATE*100)/100:0;
+const total=()=>Math.round((sum()-disc())*100)/100;
+function updatePromo(){
+  const n=svcCount(),m=$('promoMsg');
+  $('promoBtn').textContent=promoOK?'Remove':'Apply';$('promo').readOnly=promoOK;
+  m.textContent=promoOK?(n>=2?'✓ Code applied: 5% off your full order.':'Code saved. Add one more different service to unlock 5% off.'):(n>=2?'You qualify for 5% off. Enter the code you received when you confirmed your purchase.':'Take 2 or more different services to get 5% off with your promo code.');
+  m.className='hint'+(promoOK&&n>=2?' ok':'');
+}
+function sqUpd(){$('sqn').textContent=sq;$('add-single').textContent='Add to cart · '+fmt(sq*PRICES.single)}
+$('sq-plus').onclick=()=>{if(sq<20){sq++;sqUpd()}};
+$('sq-minus').onclick=()=>{if(sq>1){sq--;sqUpd()}};
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1800)}
+function add(k,q){cart[k]+=q;render();toast('Added to cart');const c=$('cc');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
+$('add-single').onclick=()=>{add('single',sq);sq=1;sqUpd()};
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>add(b.dataset.add,1));
+let step=1,R=null;
+const r2=v=>Math.round(v*100)/100;
+function sumHTML(){const d=disc();return `<div class="sumrows">${d>0?`<div><span>Subtotal</span><span>${fmt(sum())}</span></div><div><span>Promo ${PROMO_CODE} · −5%</span><span>−${fmt(d)}</span></div>`:''}<div class="total"><span>Total</span><strong>${fmt(total())}</strong></div></div>`}
+function render(){
+  const keys=Object.keys(cart).filter(k=>cart[k]>0),list=$('items');
+  list.innerHTML='';
+  keys.forEach(k=>{
+    const li=document.createElement('li');
+    li.innerHTML=`<span>${NAME[k]}</span><span class="q"><button type="button" aria-label="Fewer" data-d="${k}">−</button><output>${cart[k]}</output><button type="button" aria-label="More" data-i="${k}">+</button></span><span class="pr">${fmt(cart[k]*PRICES[k])}</span>`;
+    list.appendChild(li);
+  });
+  list.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{cart[b.dataset.d]--;render()});
+  list.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(cart[b.dataset.i]<20){cart[b.dataset.i]++;render()}});
+  const has=keys.length>0;if(!has)step=1;
+  $('empty').hidden=has;$('step1').hidden=!has||step!==1;$('checkout').hidden=!has||step!==2;
+  $('qwrap').hidden=(cart.single+cart.clarity+cart.bundle)===0&&!needsDet();$('ctitle').textContent=step===2?'Checkout':'Your cart';
+  $('sum1').innerHTML=$('sum2').innerHTML=sumHTML();
+  (step===1?$('pslot1'):$('pslot2')).appendChild($('promoBox'));updatePromo();
+  const n=keys.reduce((s,k)=>s+cart[k],0);$('cc').textContent=n;$('cc').hidden=n===0;
+  $('result').classList.remove('on');
+}
+render();
+const openCart=()=>{closeMenu();$('request').classList.add('open');$('ov').classList.add('on');document.body.classList.add('cartopen')},closeCart=()=>{$('request').classList.remove('open');$('ov').classList.remove('on');document.body.classList.remove('cartopen')};
+function openMenu(){$('menu').classList.add('open');$('menu').setAttribute('aria-hidden','false');$('menuBtn').setAttribute('aria-expanded','true');$('ov').classList.add('on')}
+function closeMenu(){$('menu').classList.remove('open');$('menu').setAttribute('aria-hidden','true');$('menuBtn').setAttribute('aria-expanded','false');if(!$('request').classList.contains('open'))$('ov').classList.remove('on')}
+$('cartBtn').onclick=e=>{e.preventDefault();openCart()};$('close').onclick=closeCart;$('ov').onclick=closeCart;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
+$('promoBtn').onclick=()=>{
+  if(promoOK){promoOK=false;$('promo').value='';render();return}
+  const v=$('promo').value.trim().toUpperCase();
+  if(!v){$('promoMsg').textContent='Enter your promo code first.';return}
+  if(v!==PROMO_CODE){$('promoMsg').textContent='That code is not valid. Check it and try again.';return}
+  promoOK=true;render();toast('Promo code accepted');
+};
+$('promo').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('promoBtn').click()}};
+$('go').onclick=()=>{step=2;render()};$('back').onclick=()=>{step=1;render()};
+$('form').onsubmit=e=>e.preventDefault();
+function compose(){
+  const name=$('name').value.trim(),q=$('q').value.trim(),err=$('err'),nq=cart.single+cart.clarity+cart.bundle*6;
+  if(!name){err.textContent='Please add your name.';return null}
+  const nd=needsDet();if((nq>0||nd)&&!q){err.textContent=nq===0?'Please add the birth date(s) for your reading (dd/mm/yy).':'Please write your question(s) and any birth dates.';return null}
+  err.textContent='';
+  const lines=Object.keys(cart).filter(k=>cart[k]>0).map(k=>`- ${cart[k]} x ${NAME[k]} (${fmt(cart[k]*PRICES[k])})`).join('\n');
+  return `Hello, my name is ${name}. I would like to order:\n${lines}\n${disc()>0?`\nSubtotal: ${fmt(sum())}\nPromo code ${PROMO_CODE} (-5%): -${fmt(disc())}`:''}\nTotal: ${fmt(total())}`+(q&&(nq>0||nd)?`\n\n${nq>0?'My question'+(nq>1?'s':''):'My details'}:\n${q}`:'')+NT()+(cart.clarity>0&&R?`\n\nAbout my ${R.topic} reading. My 9 cards: ${R.cards.join(', ')}`:'');
+}
+function askQ(t){
+  if(cart.single===0)cart.single=1;
+  const q=$('q');if(t)q.value=q.value?q.value+'\n'+t:t;
+  cart.single=Math.min(20,Math.max(cart.single,q.value.split('\n').filter(x=>x.trim()).length));
+  step=2;render();openCart();
+}
+const DCURL='https://discord.com/users/513094230244327445';
+$('wa').onclick=()=>{const t=compose();if(!t)return;window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank','noopener')};
+$('dc').onclick=()=>{
+  const t=compose();if(!t)return;
+  const note=$('note');
+  $('out').textContent=t;$('result').classList.add('on');
+  note.textContent='Copy the message above and paste it in your chat with the arcaness on Discord.';
+  try{navigator.clipboard.writeText(t).then(()=>{note.textContent='Message copied. Paste it in your chat with the arcaness on Discord.'},()=>{})}catch(e){}
+  window.open(DCURL,'_blank','noopener');
+};
+
+/* Sky data */
+const SN=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'],SY=['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'],EL=['Fire','Earth','Air','Water'],MO=['Cardinal','Fixed','Mutable'];
+const SUNSTART=[[1,20,10],[2,19,11],[3,21,0],[4,20,1],[5,21,2],[6,21,3],[7,23,4],[8,23,5],[9,23,6],[10,23,7],[11,22,8],[12,22,9]];
+function sunIdx(m,d){let r=9;SUNSTART.forEach(x=>{if(m>x[0]||(m===x[0]&&d>=x[1]))r=x[2]});return r}
+function moonLon(dt){const T=(dt.getTime()/864e5+2440587.5-2451545)/36525,r=Math.PI/180,
+ l=218.32+481267.881*T+6.29*Math.sin(r*(135+477198.87*T))-1.27*Math.sin(r*(259.3-413335.36*T))+0.66*Math.sin(r*(235.7+890534.22*T))+0.21*Math.sin(r*(269.9+954397.7*T))-0.19*Math.sin(r*(357.5+35999.05*T))-0.11*Math.sin(r*(186.5+966404.05*T));
+ return((l%360)+360)%360}
+const MOONTXT=['bold, quick and direct. A good day to start things and speak up.','calm, sensual and steady. Good for money matters, comfort and patience.','curious and chatty. Good for messages, study and short trips.','tender and protective. Good for home, family and honest feelings.','warm and expressive. Good for creativity, romance and being seen.','practical and precise. Good for planning, routines and details.','harmonious and social. Good for partnerships, dates and fair deals.','intense and perceptive. Good for deep talks, research and letting go.','optimistic and restless. Good for travel plans, learning and big ideas.','disciplined and ambitious. Good for work goals and long-term plans.','original and detached. Good for friends, groups and fresh ideas.','dreamy and intuitive. Good for rest, creativity and trusting your gut.'];
+const POD=[['Sun','☉','vitality, confidence and being seen','Gold'],['Moon','☽','emotions, intuition and home','Silver or white'],['Mars','♂','action, courage and getting started','Red'],['Mercury','☿','messages, study, contracts and short trips','Yellow'],['Jupiter','♃','growth, luck, learning and generosity','Blue or purple'],['Venus','♀','love, beauty, money and harmony','Green or pink'],['Saturn','♄','discipline, structure and long-term work','Black or deep blue']];
+const RETRO=[['Jupiter','2025-11-11','2026-03-10'],['Mercury','2026-02-26','2026-03-20'],['Pluto','2026-05-06','2026-10-15'],['Mercury','2026-06-29','2026-07-23'],['Neptune','2026-07-07','2026-12-12'],['Saturn','2026-07-26','2026-12-10'],['Uranus','2026-09-10','2027-02-08'],['Venus','2026-10-03','2026-11-13'],['Mercury','2026-10-24','2026-11-13'],['Jupiter','2026-12-12','2027-04-12']];
+const RMEAN={Mercury:'Double-check messages, contracts and travel plans.',Venus:'Revisit love, money and what you value.',Jupiter:'Review growth, beliefs and long-term plans.',Saturn:'Review duties, structure and commitments.',Uranus:'An inner shake-up and a rethink of freedom.',Neptune:'Dreams and boundaries; watch for illusions.',Pluto:'Deep inner change and power dynamics.'};
+const RSTART='2026-01-01',REND='2027-01-05';
+function moonSVG(age){const L=29.53059,k=(1-Math.cos(2*Math.PI*age/L))/2,wax=age<L/2,r=44,c=50,rx=Math.abs(1-2*k)*r,sw=k<.5?0:1;
+ return `<svg viewBox="0 0 100 100" width="96" height="96" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#0a2230" stroke="#9fe5da" stroke-width="1.5"/><path d="M${c} ${c-r}A${r} ${r} 0 0 1 ${c} ${c+r}A${rx} ${r} 0 0 ${sw} ${c} ${c-r}Z" fill="#fff3d6"${wax?'':' transform="translate(100 0) scale(-1 1)"'}/></svg>`}
+function sig(i,s=44){return `<svg class="sig" width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="rgba(5,25,35,.55)" stroke="#f5bd5a" stroke-width="1.2"/><circle cx="24" cy="24" r="18" fill="none" stroke="#9fe5da" stroke-width=".7" stroke-dasharray="1.5 3"/><path d="M24 2v4M24 42v4M2 24h4M42 24h4" stroke="#f5bd5a" stroke-width="1.2"/><text x="24" y="32" text-anchor="middle" font-size="22" fill="#ffd98a" font-family="'Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',serif">${SY[i]}\uFE0E</text></svg>`}
+document.querySelectorAll('.zrow').forEach(r=>{r.innerHTML=SY.map((_,i)=>`<span title="${SN[i]}">${sig(i,38)}</span>`).join('')});
+const pd=v=>{const m=(v||'').trim().match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2}|\d{4})$/);if(!m)return null;let d=+m[1],mo=+m[2],y=+m[3];if(m[3].length===2)y+=y>26?1900:2000;const t=new Date(Date.UTC(y,mo-1,d));return t.getUTCMonth()===mo-1&&t.getUTCDate()===d?{y,m:mo,d}:null};
+const fd=b=>String(b.d).padStart(2,'0')+'/'+String(b.m).padStart(2,'0')+'/'+String(b.y).slice(-2);
+const ORB={Mercury:[174.795,4.092334,77.46,.2056,.3871],Venus:[50.416,1.60213,131.57,.00677,.72333],Mars:[19.373,.524021,336.04,.0934,1.52368]};
+function plLon(nm,dt){const d=dt.getTime()/864e5+2440587.5-2451545,[M0,n,w,e,a]=ORB[nm],r=Math.PI/180,M=(M0+n*d)*r,v=M+2*e*Math.sin(M)+1.25*e*e*Math.sin(2*M)+13/12*e**3*Math.sin(3*M),R1=a*(1-e*e)/(1+e*Math.cos(v)),L=v+w*r,Me=(357.529+.98560028*d)*r,ls=((280.466+.98564736*d+1.915*Math.sin(Me)+.02*Math.sin(2*Me))%360)*r,R=1.00014-.01671*Math.cos(Me)-.00014*Math.cos(2*Me);return((Math.atan2(R1*Math.sin(L)+R*Math.sin(ls),R1*Math.cos(L)+R*Math.cos(ls))/r)%360+360)%360}
+const MP={'New moon':'A time for quiet intentions and fresh starts. Plant a seed rather than force a result.','Waxing crescent':'Momentum is building. Take the first small steps toward what you set in motion.','First quarter':'A moment of tension and decision. Push through the obstacle and commit.','Waxing gibbous':'Refine and adjust. Your plans are nearly ready, so polish rather than restart.','Full moon':'Emotions and truths peak. Things come to light, so celebrate wins and notice what is overflowing.','Waning gibbous':'Share and give thanks. Pass on what you have learned and appreciate what worked.','Last quarter':'Release and forgive. Let go of habits and plans that no longer serve you.','Waning crescent':'Rest and recover. Slow down, reflect and prepare for the next cycle.'};
+const fmtD=iso=>new Date(iso+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+function renderToday(){
+  const now=new Date(),y=now.getFullYear(),mo=now.getMonth()+1,d=now.getDate(),iso=`${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+  const dn=Math.floor(Date.UTC(y,now.getMonth(),d)/864e5),c=CARDS[dn%CARDS.length];
+  $('tdate').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('daily').innerHTML=`<p class="hint" style="margin:0">${c[0]}, ${c[1]}</p><p style="color:var(--muted);margin:.5rem 0 0">${c[3]}</p>`;
+  const days=now.getTime()/864e5,L=29.53059,age=((days-10962.76)%L+L)%L,
+  P=[[1.85,'New moon'],[5.54,'Waxing crescent'],[9.23,'First quarter'],[12.92,'Waxing gibbous'],[16.61,'Full moon'],[20.3,'Waning gibbous'],[23.99,'Last quarter'],[27.68,'Waning crescent'],[99,'New moon']];
+  $('moon').textContent=P.find(p=>age<p[0])[1];
+  $('moonsvg').innerHTML=moonSVG(age);
+  $('moonsub').textContent='About '+Math.round((1-Math.cos(2*Math.PI*age/L))/2*100)+'% of the moon is lit tonight. '+(MP[P.find(p=>age<p[0])[1]]||'');
+  const si=sunIdx(mo,d),mi=Math.floor(moonLon(now)/30),nm=i=>SY[i%12]+' '+SN[i%12];
+  $('zod').innerHTML=`<p class="hint" style="margin:0">Sun in</p><p class="sg">${sig(si)} ${SN[si]}</p><p class="hint" style="margin:0">Moon in</p><p class="sg">${sig(mi)} ${SN[mi]}</p><p>The Moon in ${SN[mi]} feels ${MOONTXT[mi]}</p><p class="hint" style="margin:.8rem 0 .2rem">Lucky placements today</p><p style="margin:0">Signs in harmony with the Moon: ${SN[(mi+4)%12]} and ${SN[(mi+8)%12]}. Supportive: ${SN[(mi+2)%12]} and ${SN[(mi+10)%12]}.</p>`;
+  const pd=POD[now.getDay()];
+  $('pod').innerHTML=`<p class="sg">${pd[1]} ${pd[0]}</p><p>Today is ruled by ${pd[0]}: it favours ${pd[2]}.</p><p class="hint" style="margin:0">Lucky colour: ${pd[3]}</p>`;
+  let h='';
+  if(iso<RSTART||iso>REND)h='<p class="hint" style="margin:0">Retrograde dates are loaded for 2026 up to early January 2027. Check an ephemeris for this date.</p>';
+  else{
+    const act=RETRO.filter(r=>iso>=r[1]&&iso<=r[2]);
+    h=act.length?act.map(r=>`<p><strong>${r[0]} retrograde</strong> <span class="hint">until ${fmtD(r[2])}</span><br>${RMEAN[r[0]]}</p>`).join(''):'<p>No planet is retrograde today.</p>';
+    if(!act.some(r=>r[0]==='Mercury'))h+='<p class="hint" style="margin:0">Mercury is direct: a good time to sign, send and plan.</p>';
+  }
+  $('retro').innerHTML=h;
+}
+renderToday();
+let _d=new Date().getDate();
+setInterval(()=>{const d=new Date().getDate();if(d!==_d){_d=d;renderToday()}},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderToday()});
+$('todayAsk').onclick=()=>askQ("What does today's sky mean for me? ");
+
+/* Three-card spread: shuffle, stop and confirm */
+(function(){
+  const sp=$('spread3'),spt=$('sptext'),sh=$('shuffle'),cf=$('confirm'),LAB=['The past','The present','The future'],MEAN=['What shaped your question','Where you stand now','What is opening up'];
+  const IDLE='<p class="hint" style="margin:0">Press Shuffle as often as you like, then Stop and confirm.</p>';
+  let busy=false,count=0,done=false;
+  const cnt=()=>$('shcount').textContent='Shuffled '+count+(count===1?' time':' times');
+  function slots(pick){
+    sp.innerHTML='';
+    for(let i=0;i<3;i++){const c=pick&&CARDS[pick[i]],d=document.createElement('div');d.className='slot';
+      d.innerHTML=`<div class="sc"><span class="face back"></span><span class="face front">${c?face(c):''}</span></div><p class="hint" style="text-align:center;margin:.6rem 0 0">${LAB[i]}</p>`;
+      sp.appendChild(d);if(pick)setTimeout(()=>d.firstChild.classList.add('flipped'),500+i*600)}
+  }
+  slots(null);
+  sh.onclick=()=>{
+    if(busy)return;
+    if(done){done=false;count=0;cnt();slots(null);sh.textContent='Shuffle';spt.innerHTML=IDLE;return}
+    count++;cnt();cf.disabled=false;
+    sp.classList.remove('shaking');void sp.offsetWidth;sp.classList.add('shaking');
+    spt.innerHTML='<p class="hint" style="margin:0">Shuffling… keep going, or press Stop and confirm when it feels right.</p>';
+  };
+  cf.onclick=()=>{
+    if(busy||done||!count)return;busy=true;cf.disabled=true;sp.classList.remove('shaking');
+    const pick=[];while(pick.length<3){const n=Math.floor(Math.random()*CARDS.length);if(!pick.includes(n))pick.push(n)}
+    spt.innerHTML='<p class="hint" style="margin:0">Your cards are being turned…</p>';slots(pick);
+    setTimeout(()=>{spt.innerHTML=pick.map((n,i)=>`<h3>${LAB[i]}: ${CARDS[n][0]}</h3><p class="hint" style="margin:.2rem 0 .4rem">${MEAN[i]}</p><p>${CARDS[n][3]}</p>`).join('')+`<p>You shuffled ${count} ${count===1?'time':'times'}. <a href="#pricing">Ask a full question and get a personal reading</a> or try the <a href="#intensive">intensive reading</a> for love, work or travel.</p>`;busy=false;done=true;sh.textContent='Start over'},500+3*600+300);
+  };
+})();
+
+/* Reading: topic, shuffle, nine cards, three free */
+const TOP={love:'Love',work:'Work',travel:'Travel'};
+const READ={
+love:["A new chapter in love is open. Whether single or together, lead with curiosity and a light heart, and let things unfold without rushing.","You have the charm and the words to make a connection real. Say what you want clearly, then back it up with action.","Something is unsaid between you and someone. Trust your gut feeling, and give feelings time to surface before you decide.","Warmth and affection grow here. Care, softness and generosity strengthen your bond, including the one you have with yourself.","A real choice of the heart. Pick the person or path that matches your values, and be honest about what you truly want.","Gentle patience heals what pressure cannot. Meet jealousy or fear with calm, and love steadies.","Time alone brings clarity about what you need in love. Do not settle just to avoid being by yourself.","Love is shifting and a turn is coming. Stay open: what feels stuck may move quickly and surprise you.","Honest, fair give and take matters now. Speak truthfully, expect the same, and keep promises on both sides.","Balance brings peace. Slow, steady effort and compromise heal a relationship better than extremes.","Hope returns after a hard stretch. Be open to being healed, and believe good love is possible for you.","Joy and honesty shine. A warm, open relationship, or a lighter, happier you, is favoured.","A romantic cycle closes well and brings wholeness. Celebrate it, and carry what you learned into what comes next.","Stability and commitment matter. Offer reliability and clear boundaries, and look for a partner who does the same.","Shared values, commitment or a meaningful milestone come into focus. Common beliefs help a bond last.","Take the initiative in love. Move with confidence and direction, and keep head and heart pulling the same way.","Love is on pause. Rather than force an answer, see the situation from your partner's side, or from a new angle.","A chapter in love is ending to make way for a fresh one. Grieve if you need to, then release what no longer fits.","A strong attraction or an unhealthy pattern holds you. Ask honestly if it nourishes you, and reclaim your freedom of choice.","A sudden truth shakes a relationship. It is hard, but honesty clears the ground for something real.","Feelings are mixed or something is unclear. Do not rely on assumptions, and let time and honest conversation reveal the truth."],
+work:["A fresh start at work, maybe a new role or idea. Take the leap with preparation, but do not wait for perfect certainty.","You have the skills. Focus them on one clear goal and show what you can do: this is a moment to act.","Listen to your instincts about a role or a colleague. Gather information quietly before you announce anything.","Creative, productive growth. Nurture projects steadily and protect your energy so they can flourish.","A career decision that tests your values. Choose the path you could stand behind, not just the easiest or best paid.","Calm confidence beats pressure. Handle difficult people or tasks with patience and steady resolve.","Step back to reflect on your direction. Study, planning or quiet focus will serve you better than rushing.","Changes in your work are turning. Stay flexible, an opportunity may arrive through something unexpected.","Fairness and clear agreements matter. Read details carefully, be accountable, and expect fair results for honest effort.","Find a sustainable pace. Blend work and rest, and combine skills or teams for steady progress.","Renewed motivation after a rough patch. Keep moving toward a long-term goal and trust your talents.","Success and recognition are supported. Be visible and share your wins with confidence.","A project or phase completes successfully. Celebrate the milestone, then choose your next ambition.","Leadership and structure. Set clear goals, systems and boundaries, and take responsibility for results.","Learn from a mentor, a course or an established process. Qualifications and proven methods help you now.","Drive and momentum. Pick a direction, commit, and push through obstacles to a clear win.","A project stalls or waits. Use the pause to reconsider your approach rather than forcing progress.","A job, role or way of working is ending. Let it go: a transformation in your career is on its way.","You may feel trapped by money, a role or overwork. Recognise the hold it has, and plan small steps toward freedom.","Sudden change at work, such as a restructure or surprise news. It shakes things, but opens space for a better setup.","Unclear information or hidden factors. Do not commit until you see the full picture, and trust your instincts."],
+travel:["Adventure calls. A spontaneous trip or a first-time destination favours you: pack light and stay curious.","Good planning makes the journey. You can organise a trip that fits exactly what you want, so take charge of the details.","Go where your intuition points. A quiet, reflective place or an unplanned detour may mean more than a famous sight.","Comfort and nature. Choose a restful, beautiful place with good food and slow days that nourish you.","A trip about connection, or a choice between two destinations. Go where your heart and the company feel right.","Patience carries you through delays or tough terrain. Stay calm and the journey rewards you.","A solo or soul-searching journey. Space, silence and your own pace are what you need.","Plans may shift and luck changes route. Stay flexible with bookings and welcome a surprising turn.","Check the details: dates, documents, budgets and rules. Careful preparation keeps travel smooth.","Balance movement and rest. A gentle, well-paced itinerary, maybe near water, beats a rushed one.","A hopeful, healing trip. Look for open skies, calm, and a place that restores you.","Bright, happy travel. Warm weather, good company and easy joy are indicated, so go and enjoy it.","A far-reaching journey or a perfect arrival. Travel that feels like a milestone is favoured.","Organised, structured travel. Plan routes and budget well, and favour reliable places and trusted companies.","Heritage, culture and spiritual places call you. Consider a historic city, a pilgrimage or a guided trip.","A road trip or a journey with real purpose. Take the wheel, set the route and enjoy the momentum.","Plans pause or wait. Use the delay to reconsider the destination, or simply slow down and enjoy the view.","A journey that closes one era and begins another, such as a move or a trip that changes you.","Beware of overspending or overindulgence. Enjoy yourself, but keep an eye on limits and hidden costs.","Sudden disruption, like cancellations or changed plans. Keep backup options and stay flexible.","Dreamy, mysterious destinations but unclear plans. Double-check the details and avoid deciding in confusion."]};
+const MORE={
+love:["Try one small, brave gesture this week, like starting a conversation or planning something new, without needing a guaranteed result.","Show your feelings through actions, not just words: a message sent, a plan made, a promise kept.","Journal what you feel before you talk to anyone. Your first quiet reaction is more honest than your second thought.","Treat yourself with the kindness you hope to receive, and make space for tenderness, touch and time together.","Write down what you will never compromise on in love. The right choice usually fits that list.","When emotions run high, pause and breathe before replying. Soft firmness protects the bond better than winning an argument.","Spend a few evenings alone with your thoughts. Ask what you actually want, separate from what others expect.","Do not cling to how things have been. Stay open to a new person, a new phase or a surprising reconnection.","Say what is fair and what is not, kindly and clearly. If something is unbalanced, name it instead of storing resentment.","Look for the middle path in a disagreement. Small, steady acts of care outweigh dramatic gestures.","Let yourself dream about the love you want, then take one small step toward it, such as reopening your heart to meeting someone.","Be open and playful. Honest happiness is attractive, and clear communication clears up old doubts.","Honour what the past relationship gave you, forgive what needs forgiving, and prepare to meet the next chapter whole.","Reliability is romantic. Keep your word, set healthy boundaries and look for the same in return.","Rituals, family and shared values play a role. Talk openly about what commitment means to each of you.","Choose what you want and move toward it. Do not wait to be chosen, and keep head and heart in the same conversation.","Give yourself time and ask a real question before judging. Imagine their view, or step back and see the whole picture.","Allow what is ending to end. Mourn it, then protect your energy and make space for the new.","Ask yourself what you are really holding onto. Boundaries and honesty are the keys, and no one has to hold the chain for you.","Do not suppress the shock. Feel it, speak the truth, and rebuild on honesty rather than hope alone.","Wait before making big decisions, and check facts rather than fears. Clarity usually arrives within a few days."],
+work:["Draft a small first step, such as an application, a pitch or a skill to learn, and begin before you feel fully ready.","Choose your single most important goal this month and plan three actions toward it. Show your results in public.","Pay attention to unspoken signals in meetings and emails. Take notes and wait for the facts before reacting.","Invest in your workspace, your health and your team. Steady care now compounds into results.","List your non-negotiable values and compare each option against them before you decide.","Stay calm when challenged. Prepare, speak slowly, and let your consistency do the persuading.","Block time for planning or study without interruption. A clear map saves you months of wandering.","Keep your CV and contacts fresh and say yes to unexpected conversations; timing may favour you.","Read contracts, deadlines and expectations carefully, and keep records. Fair dealing protects your reputation.","Spread your energy: schedule rest, share tasks and avoid extremes of overwork or avoidance.","Pick one long-term goal and revisit it weekly. Celebrate small wins to keep your hope alive.","Share your achievements and ask for recognition or feedback. Visibility works in your favour now.","Wrap up loose ends, document what you learned, and decide what you want to build next.","Create clear systems, such as budgets, schedules and boundaries. Lead by example and own the outcome.","Seek a mentor, certification or proven method. Respecting the rules helps you earn trust before you improve them.","Set one decisive goal and commit. Remove distractions, and keep your focus when others hesitate.","Use the delay to review your plan. A new angle could reveal a better route than pushing harder.","Close the chapter respectfully, update your skills and trust that a better-fitting role is forming.","List what keeps you stuck, such as debt, status or habits, and take one concrete step to loosen it.","Build a safety net: savings, backup plans and updated contacts. Stay calm and look for the opportunity within the shake-up.","Hold off on signing or committing. Ask questions, verify claims and decide once the picture is clear."],
+travel:["Book something spontaneous or try a destination you have never considered. Keep luggage light and plans open.","Take charge of logistics, such as routes, bookings and budget, so you can relax once you are there.","Leave room for detours and local tips. Follow your curiosity rather than a checklist.","Choose slow, comfortable stays, good food and nature. Rest is the point of this trip.","Travel with someone whose company feels good, or choose the destination you genuinely long for.","Allow extra time and keep a calm attitude toward delays. Patience turns problems into stories.","Plan a quiet trip alone, or with minimal company. Journal, walk and leave time for silence.","Choose flexible bookings and insurance. Be ready for a change in route, and see where luck takes you.","Double-check passports, visas, dates, budgets and local rules before you go.","Plan a mix of activity and rest, ideally by water or in nature, and avoid cramming too much in.","Choose open skies, stargazing or a place that helps you recover. Go with hope and low pressure.","Pick sunny, joyful destinations and share the experience. Go and enjoy it without overthinking.","Mark a milestone with a meaningful trip, or look at far-away places you have always wanted to see.","Make a clear itinerary with a budget, and choose reliable carriers, hotels and guides.","Look into cultural, historic or spiritual sites, and consider guided tours or learning something local.","Take a road trip or a purposeful journey, plan the route and keep your destination in mind.","If plans stall, use the pause to rethink where you really want to go, or enjoy where you are.","Consider travel that marks a big life change, such as moving or leaving something behind, and go with intention.","Set a budget before you go, watch impulse spending and keep an eye on small print and extra fees.","Keep backup options, refundable bookings and emergency contacts handy, and stay flexible if plans fall apart.","Confirm every detail twice, avoid travelling tired, and use maps and written confirmations rather than assumptions."]};
+const POS=['The heart of the matter','What supports you','What challenges you','Where this comes from','Where you are now','What comes next','Your inner attitude','Outside influences','Where it leads if you follow this guidance'];
+const PD=['This card names the core theme of your question and what it is really about.','A strength, ally or resource you can lean on right now.','The obstacle or lesson standing in the way. Seeing it clearly is half the work.','The past root or influence behind the situation.','The energy you are living in at this moment.','The nearest development if things continue as they are.','How your own mindset and feelings shape the outcome.','People, timing or circumstances beyond your control.','The likely direction if you follow the guidance of this reading.'];
+const STEPS={love:['Say one honest thing you have been holding back, kindly.','Decide what you will no longer settle for.','Give the next two weeks to one clear step instead of waiting for a sign.'],work:['Choose one goal and plan three concrete actions.','Gather facts before you commit, then set a decision date.','Talk to one person who has already done what you want to do.'],travel:['Decide what you want from the trip: rest, adventure or meaning.','Fix the practical details first: dates, budget, documents.','Keep one flexible day so the journey can surprise you.']};
+(function(){
+  const sp=$('ispread'),spt=$('isptext'),sh=$('ishuffle'),cf=$('iconfirm'),tb=[...document.querySelectorAll('#topics [data-t]')],N=CARDS.length;
+  const IDLE='<p class="hint" style="margin:0">Pick a topic, shuffle as often as you like, then press Stop and pick cards.</p>';
+  let topic='love',phase='shuffle',count=0,sel=[],deck=[];
+  const status=t=>$('ishcount').textContent=t;
+  const mix=()=>{deck=CARDS.map((_,i)=>i);for(let i=N-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}};
+  function build(){
+    sp.innerHTML='';
+    for(let i=0;i<N;i++){const b=document.createElement('button');b.type='button';b.className='slot';b.setAttribute('aria-label','Card '+(i+1));b.setAttribute('aria-pressed','false');
+      b.innerHTML='<div class="sc"><span class="face back"></span><span class="face front"></span></div>';
+      b.onclick=()=>pickCard(i);sp.appendChild(b)}
+  }
+  function updateSel(){
+    [...sp.children].forEach((b,i)=>{const k=sel.indexOf(i);b.classList.toggle('sel',k>-1);b.setAttribute('aria-pressed',k>-1);let p=b.querySelector('.pk');
+      if(k>-1){if(!p){p=document.createElement('span');p.className='pk';b.appendChild(p)}p.textContent=k+1}else if(p)p.remove()});
+    status('Selected '+sel.length+' / 9');cf.disabled=sel.length!==9;
+  }
+  function pickCard(i){
+    if(phase!=='pick')return;
+    const k=sel.indexOf(i);
+    if(k>-1)sel.splice(k,1);else if(sel.length<9)sel.push(i);else{toast('You already chose 9 cards');return}
+    updateSel();
+  }
+  function reset(){phase='shuffle';count=0;sel=[];mix();build();sp.classList.remove('shaking');status('Shuffled 0 times');sh.hidden=false;sh.textContent='Shuffle';cf.hidden=false;cf.textContent='Stop and pick cards';cf.disabled=true;spt.innerHTML=IDLE}
+  reset();
+  tb.forEach(b=>b.onclick=()=>{if(phase==='reveal'||b.dataset.t===topic)return;topic=b.dataset.t;tb.forEach(x=>x.setAttribute('aria-pressed',x===b));reset()});
+  sh.onclick=()=>{
+    if(phase==='done'){reset();return}
+    if(phase!=='shuffle')return;
+    count++;mix();status('Shuffled '+count+(count===1?' time':' times'));cf.disabled=false;
+    sp.classList.remove('shaking');void sp.offsetWidth;sp.classList.add('shaking');
+    spt.innerHTML='<p class="hint" style="margin:0">Shuffling… keep going, or press Stop and pick cards when it feels right.</p>';
+  };
+  cf.onclick=()=>{
+    if(phase==='shuffle'){
+      if(!count)return;phase='pick';sp.classList.remove('shaking');sh.hidden=true;cf.textContent='Reveal my 9 cards';
+      spt.innerHTML='<p class="hint" style="margin:0">Choose 9 cards that call to you. Tap a selected card again to undo. The order you pick them in decides their position in the reading.</p>';updateSel();return;
+    }
+    if(phase==='pick'&&sel.length===9)reveal();
+  };
+  function overall(p){
+    const nm=k=>`<strong>${CARDS[p[k]][0]}</strong> (${CARDS[p[k]][1]})`,t=TOP[topic].toLowerCase();
+    return `<p>Your ${t} reading is centred on ${nm(0)}. You are supported by ${nm(1)} and challenged by ${nm(2)}, so the task is to use the first to meet the second.</p>
+<p>The story runs from ${nm(3)}, through the energy you are in now, ${nm(4)}, toward ${nm(5)}. Your inner attitude, ${nm(6)}, matters as much as outside influences like ${nm(7)}.</p>
+<p>If you follow the guidance of ${nm(8)}, that is the direction this reading points to. Three steps to try:</p>
+<ul style="color:var(--muted);padding-left:1.1rem">${STEPS[topic].map(x=>`<li>${x}</li>`).join('')}</ul>
+<p class="hint">Take this as a mirror, not a verdict. Nothing here is a certain prediction.</p>`;
+  }
+  function reveal(){
+    phase='reveal';cf.disabled=true;
+    const pick=sel.map(i=>deck[i]);
+    [...sp.children].forEach((b,i)=>{b.disabled=true;if(!sel.includes(i))b.classList.add('dim')});
+    sel.forEach((i,k)=>{const b=sp.children[i];b.querySelector('.front').innerHTML=face(CARDS[pick[k]]);setTimeout(()=>b.querySelector('.sc').classList.add('flipped'),200+k*300)});
+    spt.innerHTML='<p class="hint" style="margin:0">Your cards are being turned…</p>';
+    setTimeout(()=>{
+      spt.innerHTML=`<p class="hint" style="margin:0 0 1.2rem">${TOP[topic]} reading · shuffled ${count} ${count===1?'time':'times'} · your 9 cards</p>`
+        +pick.map((n,k)=>`<div class="rd"><div class="thumb"><span class="face front">${face(CARDS[n])}</span></div><div><span class="eyebrow" style="margin-bottom:.2rem">${k+1}. ${POS[k]}</span><h3>${CARDS[n][0]} <span class="hint">· ${CARDS[n][1]}</span></h3><p class="hint" style="margin:.4rem 0 0">${PD[k]}</p><p style="margin:.4rem 0 0">${READ[topic][n]}</p><p style="margin:.4rem 0 0">${MORE[topic][n]}</p></div></div>`).join('')
+        +`<div class="lockbox"><h3>Overall advice and guidance</h3>${overall(pick)}</div>`
+        +`<div class="resbox"><h3>Save or send your results</h3><p class="lede" style="margin:0">Your nine card names and the summary above, ready to print, save as a PDF or send to the arcaness.</p><label>Your name (optional, shown on your results)<input id="resname" autocomplete="given-name" maxlength="40"></label><div class="acts"><button class="btn" type="button" id="rs-print">Print / save as PDF</button><button class="btn ghost" type="button" id="rs-txt">Download .txt</button><button class="btn ghost" type="button" id="rs-copy">Copy</button></div><div class="acts"><button class="btn gold" type="button" id="rs-wa">Send on WhatsApp</button><button class="btn ghost" type="button" id="rs-dc">Send on Discord</button></div></div>`
+        +`<div class="ask"><h3>Want clarity on what you drew?</h3><p class="lede" style="margin:0">This reading is a self-guided taster and is not the same as talking to the arcaness. For anything that feels unclear, ask the arcaness directly. Each clarity question costs 2.50 €, and your nine cards are attached to the order.</p><div class="acts"><div class="qty"><button type="button" id="cq-minus" aria-label="Fewer questions">−</button><output id="cqn">1</output><button type="button" id="cq-plus" aria-label="More questions">+</button></div><button class="btn gold" type="button" id="cq-add">Ask 1 question · 2.50 €</button></div></div>`;
+      let cq=1;const upd=()=>{$('cqn').textContent=cq;$('cq-add').textContent='Ask '+cq+(cq===1?' question':' questions')+' · '+fmt(cq*2.5)};
+      $('cq-minus').onclick=()=>{if(cq>1){cq--;upd()}};$('cq-plus').onclick=()=>{if(cq<10){cq++;upd()}};
+      $('cq-add').onclick=()=>{R={topic:TOP[topic],cards:pick.map(n=>CARDS[n][0])};cart.clarity=Math.min(20,cart.clarity+cq);step=2;render();openCart()};
+      const todayStr=()=>new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+      const esc=x=>x.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+      const rname=()=>($('resname').value||'').trim();
+      const plainSummary=()=>{const d=document.createElement('div');d.innerHTML=overall(pick);return [...d.children].map(el=>el.tagName==='UL'?[...el.children].map(li=>'- '+li.textContent).join('\n'):el.textContent).join('\n\n')};
+      const resText=()=>['THE ARCANESS · Intensive reading (free)',rname()?'Name: '+rname():null,'Topic: '+TOP[topic],'Date: '+todayStr(),'Shuffled: '+count+(count===1?' time':' times'),'','MY 9 CARDS',...pick.map((n,k)=>(k+1)+'. '+POS[k]+': '+CARDS[n][0]),'','SUMMARY',plainSummary()].filter(x=>x!==null).join('\n');
+      const copyTxt=t=>{try{return navigator.clipboard.writeText(t)}catch(e){return Promise.reject(e)}};
+      $('rs-print').onclick=()=>{
+        const nm=rname();
+        $('printSheet').innerHTML=`<h1>The Arcaness</h1><p class="ps-sub">Intensive reading · ${TOP[topic]} · ${todayStr()}${nm?' · '+esc(nm):''}</p><h2>My 9 cards</h2><ol>${pick.map((n,k)=>`<li><strong>${POS[k]}:</strong> ${CARDS[n][0]} <em>(${CARDS[n][1]})</em></li>`).join('')}</ol><h2>Summary</h2>${overall(pick)}<p class="ps-foot">Send this to the arcaness to talk it through. Discord: ${DC} · WhatsApp: +${WA}</p>`;
+        const t=document.title;document.title='The Arcaness – '+TOP[topic]+' reading';
+        window.addEventListener('afterprint',()=>{document.title=t},{once:true});
+        window.print();
+      };
+      $('rs-txt').onclick=()=>{const b=new Blob([resText()],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='arcaness-'+topic+'-reading.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Results saved')};
+      $('rs-copy').onclick=()=>copyTxt(resText()).then(()=>toast('Results copied'),()=>toast('Could not copy. Try Download .txt instead.'));
+      $('rs-wa').onclick=()=>window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(resText()),'_blank','noopener');
+      $('rs-dc').onclick=()=>{copyTxt(resText()).then(()=>toast('Copied. Paste it in your Discord chat.'),()=>toast('Use Copy, then paste it in Discord.'));window.open(DCURL,'_blank','noopener')};
+      phase='done';cf.hidden=true;sh.hidden=false;sh.textContent='Start over';status('');
+    },200+9*300+500);
+  }
+})();
+
+/* Zodiac compatibility */
+(function(){
+  const C={'Fire-Fire':[94,'Passion meets passion','Energy, adventure and honesty. You both go for what you want and rarely get bored together.','Two strong wills can clash and both can run hot. Ego and impatience are the usual flashpoints.','Take turns leading, cool off before big talks, and channel the competition into shared goals.'],
+'Earth-Earth':[80,'Solid and dependable','Loyalty, shared practical goals and a calm sense of security.','Routine can turn into stubbornness, or the spark can fade.','Plan surprises, share feelings out loud and keep some playfulness.'],
+'Air-Air':[78,'A meeting of minds','Great conversation, curiosity and freedom. You make each other laugh and think.','Too much talk and not enough feeling. Decisions may drift.','Make time for emotion and follow through on plans, not just ideas.'],
+'Water-Water':[84,'A deep emotional bond','Intuition, tenderness and a feeling of being truly understood.','Moods can feed each other and unspoken hurts can build up.','Say what you feel early, keep your own friendships and build steady routines.'],
+'Air-Fire':[90,'Sparks and fresh air','Air feeds fire: ideas, fun and momentum. You motivate and inspire each other.','Fire may find air detached, and air may find fire pushy.','Keep things lively and be clear about what each of you needs.'],
+'Earth-Water':[88,'Growth and care','Water nourishes earth: safety, affection and steady progress together.','Earth can seem cold to water\'s feelings, and water can seem clingy to earth.','Show affection in words and actions and respect each other\'s pace.'],
+'Earth-Fire':[70,'Different speeds','Fire brings spark and earth brings stability. Each can teach the other a lot.','Fire wants action now and earth wants a plan. Patience wears thin.','Meet in the middle: bold steps with a plan, and appreciate what the other adds.'],
+'Air-Water':[60,'Head and heart','Air brings perspective and water brings depth. A rich mix when it works.','Air may analyse what water just wants to feel, so misreadings are common.','Listen without fixing and explain your feelings plainly.'],
+'Fire-Water':[75,'Steam','Strong attraction and intensity. You can transform each other.','Fire can scorch water\'s sensitivity and water can dampen fire\'s drive.','Gentleness, honesty and room for different emotional styles are essential.'],
+'Air-Earth':[60,'Ground and sky','Earth grounds air\'s ideas and air lightens earth\'s seriousness.','Earth finds air flighty and air finds earth rigid.','Combine practicality with curiosity and respect different rhythms.']};
+  let mode='me';
+  const zt=[...document.querySelectorAll('#ztopics [data-z]')];
+  zt.forEach(b=>b.onclick=()=>{mode=b.dataset.z;zt.forEach(x=>x.setAttribute('aria-pressed',x===b));$('z2wrap').hidden=mode==='me';$('zout').hidden=true;$('zgo').textContent=mode==='me'?'Reveal my signs':'Check compatibility'});
+  const KW=['bold, direct and quick to start things','steady, sensual and loyal','curious, quick and talkative','tender, protective and deeply feeling','warm, generous and expressive','practical, precise and caring in small ways','harmonious, charming and fairness-minded','intense, magnetic and private','free, optimistic and adventurous','ambitious, disciplined and patient','original, independent and idealistic','dreamy, intuitive and compassionate'];
+  const ROW=[['sun','Sun','Your core self','At your core you are'],['moon','Moon','Your emotional world','Emotionally you are'],['venus','Venus','How you love','In love you are'],['mars','Mars','How you act and desire','You pursue and act in a way that is'],['mer','Mercury','How you think and talk','You think and speak in a way that is']];
+  const place=b=>{const t=new Date(Date.UTC(b.y,b.m-1,b.d,12));return{sun:sunIdx(b.m,b.d),moon:Math.floor(moonLon(t)/30),venus:Math.floor(plLon('Venus',t)/30),mars:Math.floor(plLon('Mars',t)/30),mer:Math.floor(plLon('Mercury',t)/30)}};
+  const line=q=>`Sun ${SN[q.sun]}, Moon ${SN[q.moon]}, Venus ${SN[q.venus]}, Mars ${SN[q.mars]}, Mercury ${SN[q.mer]}`;
+  const LOVE=(x,y)=>[[0,8],[7,11]].some(q=>(q[0]===x&&q[1]===y)||(q[0]===y&&q[1]===x));
+  const pr=(a,b)=>{if(LOVE(a,b))return 100;const c=C[[EL[a%4],EL[b%4]].sort().join('-')],df=(b-a+12)%12;let s=c[0];if(!df)s+=6;else if(df===6)s+=8;return Math.min(98,s)};
+  const TIERS={me:[['zp1','Simple+',22,['Sun, Moon and Venus in depth','Personality, emotional needs and love style','Strengths, challenges and one clear piece of advice']],['zp2','Detailed++',77,['Everything in Simple+','Mars and Mercury, and how your planets work together','Love, work and money themes','Your next three months in focus']],['zp3','Complete+++',111,['Everything in Detailed++','Full natal chart with rising sign, houses and aspects (needs birth time and place)','Year-ahead forecast','Two follow-up questions included']]],pair:[['zc1','Simple+',44,['Sun, Moon and Venus compatibility','Attraction, friction and communication style','Your percentage explained, with practical advice']],['zc2','Detailed++',99,['Everything in Simple+','Mars and Mercury, Venus-Mars chemistry','Conflict patterns and how to repair them','Long-term potential and timing']],['zc3','Complete+++',133,['Everything in Detailed++','Both full charts compared, with rising signs and houses (needs birth times and places)','Year-ahead forecast for the pair','Two follow-up questions included']]]};
+  $('zgo').onclick=()=>{
+    const o=$('zout'),a=pd($('z1').value),b=mode==='pair'?pd($('z2').value):null;o.hidden=false;
+    if(!a||(mode==='pair'&&!b)){o.innerHTML='<p class="hint" style="margin:0">Please enter '+(mode==='pair'?'both dates':'your date')+' as dd/mm/yy, for example 14/03/95.</p>';return}
+    const pa=place(a),pb=b?place(b):null;let h,note;
+    if(!pb){
+      h='<h3>Your placements</h3>'+ROW.map(r=>`<div class="rd"><div>${sig(pa[r[0]],52)}</div><div><span class="eyebrow" style="margin-bottom:.1rem">${r[1]} · ${r[2]}</span><h3>${SN[pa[r[0]]]} <span class="hint">${EL[pa[r[0]]%4]} · ${MO[pa[r[0]]%3]}</span></h3><p style="margin:.2rem 0 0">${r[3]} ${KW[pa[r[0]]]}.</p></div></div>`).join('');
+      note=`Born ${fd(a)}. ${line(pa)}.`;
+    }else{
+      const rows=[['Sun × Sun',pr(pa.sun,pb.sun),.3],['Moon × Moon',pr(pa.moon,pb.moon),.25],['Venus × Venus',pr(pa.venus,pb.venus),.2],['Venus × Mars',Math.round((pr(pa.venus,pb.mars)+pr(pa.mars,pb.venus))/2),.15],['Mercury × Mercury',pr(pa.mer,pb.mer),.1]],tot=Math.round(rows.reduce((t,r)=>t+r[1]*r[2],0)),c=C[[EL[pa.sun%4],EL[pb.sun%4]].sort().join('-')];
+      h=`<h3 class="sg" style="font-size:1.9rem">${sig(pa.sun)} ${SN[pa.sun]} <span class="hint">+</span> ${sig(pb.sun)} ${SN[pb.sun]}</h3><div class="price" style="font-size:2.6rem;margin:.6rem 0 0">${tot}%</div><div class="bar"><i style="width:${tot}%"></i></div><p class="hint">Overall score weighted from Sun, Moon, Venus, Mars and Mercury.</p>`+rows.map(r=>`<div><div style="display:flex;justify-content:space-between"><span>${r[0]}</span><span class="datebig">${r[1]}%</span></div><div class="bar"><i style="width:${r[1]}%"></i></div></div>`).join('')+`<h3 style="color:var(--lilac)">${c[1]}</h3><p><strong>What works:</strong> ${c[2]}</p><p><strong>Where it rubs:</strong> ${c[3]}</p><p><strong>Advice:</strong> ${c[4]}</p><p class="hint">You: ${line(pa)}.<br>Them: ${line(pb)}.</p>`;
+      note=`Born ${fd(a)} and ${fd(b)}. Score ${tot}%. You: ${line(pa)}. Them: ${line(pb)}.`;
+    }
+    const T=TIERS[mode];
+    h+=`<h3 style="margin-top:1.6rem">Choose your written reading</h3><div class="grid">${T.map(t=>`<div class="panel${t[0].endsWith('2')?' main':''}">${t[0].endsWith('2')?'<span class="badge gold">Most chosen</span>':''}<h3>${t[1]}</h3><div class="price">${t[2]} €</div><ul>${t[3].map(x=>`<li>${x}</li>`).join('')}</ul><div class="buy"><button class="btn gold" type="button" data-tier="${t[0]}">Order · ${t[2]} €</button></div></div>`).join('')}</div><p class="hint">Positions are calculated for noon on the birth date, so the Moon sign can differ if you were born close to a sign change. Add your birth time and place when you order for an exact chart.</p><div class="ask"><h3>Just have one question?</h3><p class="lede" style="margin:0">Ask the arcaness about this chart for 2.50 €.</p><div class="acts"><button class="btn ghost" type="button" id="zq">Ask one question · 2.50 €</button></div></div>`;
+    o.innerHTML=h;
+    o.querySelectorAll('[data-tier]').forEach(bt=>bt.onclick=()=>{const t=T.find(x=>x[0]===bt.dataset.tier);buyItem(t[0],'Zodiac '+(mode==='pair'?'compatibility':'personal')+' reading ('+t[1]+', '+t[2]+' €). '+note)});
+    $('zq').onclick=()=>askQ('Zodiac '+(mode==='pair'?'compatibility':'personal')+'. '+note+' My question: ');
+  };
+})();
+
+/* Destiny matrix */
+(function(){
+  const AR=[['The Magician','will and initiative','Self-starting, skilled and resourceful: you make things happen when you focus.'],['The High Priestess','intuition and depth','Intuitive and private, you read between the lines. Trust your inner knowing.'],['The Empress','abundance and creativity','Nurturing and creative, you grow things and people. Beauty and comfort matter to you.'],['The Emperor','structure and authority','Organised and responsible, you build order. Leadership comes naturally.'],['The Hierophant','wisdom and teaching','A teacher and a student of tradition. You value meaning, mentors and shared beliefs.'],['The Lovers','choice and connection','Relationships and values shape your path. Learn to choose from the heart.'],['The Chariot','drive and victory','Determined and mobile. Success comes from focus, discipline and direction.'],['Justice','balance and truth','Fair, analytical and honest. Actions have consequences, and you weigh them.'],['The Hermit','insight and solitude','Reflective and wise. Periods of solitude bring answers and expertise.'],['Wheel of Fortune','cycles and luck','Life moves in cycles. Adaptability and timing bring unexpected opportunities.'],['Strength','courage and inner power','Calm courage and emotional resilience. You win through patience, not force.'],['The Hanged Man','surrender and perspective','You see things differently. Pauses and sacrifices lead to new understanding.'],['Death','transformation','Deep change and renewal. You can let go and start again, more than once.'],['Temperance','harmony and healing','A mediator and healer. You find the middle way and blend opposites.'],['The Devil','attachment and desire','Strong desires and magnetism. The lesson is freedom from habits, fears and control.'],['The Tower','upheaval and truth','Sudden shifts clear what is false. You rebuild stronger after a crisis.'],['The Star','hope and inspiration','Hopeful, inspiring and gifted. You heal and guide others by example.'],['The Moon','dreams and intuition','Sensitive and imaginative. Learn to separate fear and illusion from real signals.'],['The Sun','joy and success','Warm, optimistic and visible. Success and vitality come when you are authentic.'],['Judgement','awakening and calling','A call to rise: self-forgiveness, rebirth and answering your higher purpose.'],['The World','completion and wholeness','Fulfilment and a wide outlook. You finish what you start and connect with the bigger picture.'],['The Fool','freedom and new paths','Free-spirited and trusting. You learn by leaping and starting afresh.']];
+  const red=n=>{while(n>22)n=String(n).split('').reduce((a,b)=>a+ +b,0);return n};
+  function full(P){const {A,B,C,D}=P,v=[A,red(A+B),B,red(B+C),C,red(C+D),D,red(D+A)],Z=red(A+B+C+D),I=v.map(x=>red(x+Z));return{v,Z,I,M:v.map((x,k)=>red(x+I[k]))}}
+  function wheel(W){
+    const c=180,Z=W.Z,V=W.v,O=[[30,180,V[0],'Day',1],[74,74,V[1],'',0],[180,30,V[2],'Month',1],[286,74,V[3],'',0],[330,180,V[4],'Year',1],[286,286,V[5],'',0],[180,330,V[6],'Lesson',1],[74,286,V[7],'',0]];
+    const lp=(o,f)=>[c+(o[0]-c)*f,c+(o[1]-c)*f],pl=l=>l.map(i=>O[i][0]+','+O[i][1]).join(' ');
+    const nd=(x,y,v,r,fs,st)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#0b2d3b" stroke="${st}" stroke-width="1.4"/><text x="${x}" y="${y+fs*.35}" text-anchor="middle" font-size="${fs}" font-family="Cormorant Garamond,Georgia,serif" fill="#fff8ef">${v}</text>`;
+    let g=`<circle cx="${c}" cy="${c}" r="150" fill="none" stroke="#2f7f8e"/><polygon points="${pl([0,1,2,3,4,5,6,7])}" fill="none" stroke="#2f7f8e"/><polygon points="${pl([0,2,4,6])}" fill="rgba(159,229,218,.05)" stroke="#9fe5da" stroke-width="1.4"/><polygon points="${pl([1,3,5,7])}" fill="none" stroke="#9fe5da" stroke-width="1.4"/>`;
+    O.forEach(o=>{g+=`<path d="M${c} ${c}L${o[0]} ${o[1]}" stroke="#2f7f8e"/>`});
+    O.forEach((o,k)=>{const [x1,y1]=lp(o,.36),[x2,y2]=lp(o,.68);g+=nd(x2,y2,W.M[k],11,12,'#2f7f8e')+nd(x1,y1,W.I[k],11,12,'#5fd6cb')});
+    O.forEach(o=>{g+=nd(o[0],o[1],o[2],o[4]?19:16,o[4]?17:14,o[4]?'#f5bd5a':'#9fe5da');if(o[3])g+=`<text x="${o[0]}" y="${o[0]===180?(o[1]<180?o[1]-24:o[1]+34):o[1]+33}" text-anchor="middle" font-size="11" font-family="DM Sans,sans-serif" fill="#bfe0dc">${o[3]}</text>`});
+    g+=nd(c,c,Z,24,20,'#f5bd5a')+`<text x="${c}" y="${c+38}" text-anchor="middle" font-size="10" font-family="DM Sans,sans-serif" fill="#bfe0dc">Center</text>`;
+    return{svg:`<svg viewBox="0 -6 360 376" role="img" aria-label="Destiny matrix wheel, center ${Z}">${g}</svg>`};
+  }
+  let mode='me';
+  const mt=[...document.querySelectorAll('#mtopics [data-m]')];
+  mt.forEach(b=>b.onclick=()=>{mode=b.dataset.m;mt.forEach(x=>x.setAttribute('aria-pressed',x===b));$('m2wrap').hidden=mode==='me';$('mout').hidden=true;$('mgo').textContent=mode==='me'?'Calculate my matrix':'Calculate our matrix'});
+  const pts=b=>{const A=red(b.d),B=b.m,C=red(String(b.y).split('').reduce((x,y)=>x+ +y,0));return{A,B,C,D:red(A+B+C)}};
+  const LB={me:[['Birth day','Your talents and the way you show up.'],['Birth month','Your inner world and needs.'],['Birth year','Your outer path and what the world asks of you.'],['Life lesson','What you are here to learn and grow through.'],['Center','Your core self and comfort zone.']],pair:[['Shared talents','What you bring out in each other.'],['Shared inner world','The emotional needs of the pair.'],['Shared path','Where you are heading together.'],['Shared lesson','What this bond teaches you both.'],['Core of the bond','The heart of the connection.']]};
+  $('mgo').onclick=()=>{
+    const o=$('mout'),da=pd($('m1').value),db=mode==='pair'?pd($('m2').value):null;o.hidden=false;
+    if(!da||(mode==='pair'&&!db)){o.innerHTML='<p class="hint" style="margin:0">Please enter '+(mode==='pair'?'both dates':'your date')+' as dd/mm/yy, for example 14/03/95.</p>';return}
+    const a=pts(da),Fa=full(a);let F=Fa,head='',price=50;
+    if(mode==='pair'){const b=pts(db),Fb=full(b);F={v:Fa.v.map((x,k)=>red(x+Fb.v[k])),Z:red(Fa.Z+Fb.Z),I:Fa.I.map((x,k)=>red(x+Fb.I[k])),M:Fa.M.map((x,k)=>red(x+Fb.M[k]))};price=90;
+      head=`<p class="hint">Every point is your chart plus their chart, reduced to 22 or less. Center: ${Fa.Z} + ${Fb.Z} = ${Fa.Z+Fb.Z}, so ${F.Z}.</p>`}
+    const W=wheel(F),X=[F.v[0],F.v[2],F.v[4],F.v[6],F.Z];
+    const note=`Born ${fd(da)}${db?' and '+fd(db):''}. ${mode==='pair'?'Combined p':'P'}oints: day ${X[0]}, month ${X[1]}, year ${X[2]}, lesson ${X[3]}, center ${F.Z}.`;
+    const row=k=>{const x=X[k];return `<div style="margin-bottom:1rem"><span class="eyebrow" style="margin-bottom:.1rem">${LB[mode][k][0]}</span><h3>${x} · ${AR[x-1][0]} <span class="hint">${AR[x-1][1]}</span></h3><p style="margin:.2rem 0 0"><span class="hint">${LB[mode][k][1]}</span> ${AR[x-1][2]}</p></div>`};
+    o.innerHTML=`<div class="mx"><div>${W.svg}</div><div>${[0,1,2,3,4].map(row).join('')}</div></div>${head}<p class="hint">The full wheel is shown: the gold points are the main ones explained here, the teal points are the diagonal and inner ring points. The arcaness reads all of them, including love, money, health and ancestral lines, in the full reading.</p><div class="ask"><h3>Full ${mode==='pair'?'compatibility':'personal'} reading · ${price} €</h3><p class="lede" style="margin:0">A written reading of the whole wheel, point by point, with advice for love, money, career and life lessons.</p><div class="acts"><button class="btn gold" type="button" id="mbuy">Order the full reading · ${price} €</button><button class="btn ghost" type="button" id="mask">Ask one question · 2.50 €</button></div></div>`;
+    $('mbuy').onclick=()=>buyItem(mode==='pair'?'mxc':'mxp','Destiny matrix '+(mode==='pair'?'compatibility':'personal')+' reading. '+note);
+    $('mask').onclick=()=>askQ('Destiny matrix. '+note+' My question: ');
+  };
+})();
+
+/* Banner, menu and quick ask */
+(function(){
+  const QS=['Does my crush feel the same?','What is my zodiac match?','What does my destiny matrix say about love?','Why do I keep attracting the same type?','Is he still thinking of me?','Should I take the job offer?','Is this the right time to travel?','Will this relationship last?','What is blocking my love life?','Should I move abroad?','Is my ex coming back?','Will I get the promotion?','Can I trust this person?','Is it time to start my own business?','Should I forgive or let go?','What does the universe want me to know?','Will I find stability this year?','Is it time to leave this job?','What should I focus on this month?','Are we compatible in love and in life?'];
+  const one=QS.map((q,i)=>`<button type="button" class="tk-q">“${q}”</button><span class="tk-dot">✦</span>`+(i%4===3?`<a class="tk-q" style="color:var(--gold)" href="#pricing">Love bundle 111 €: 6 questions (3 free) + matrix + zodiac match</a><span class="tk-dot">✦</span>`:'')).join('');
+  $('tkTrack').innerHTML=one+one;
+  $('tkTrack').querySelectorAll('button.tk-q').forEach(b=>b.onclick=()=>askQ(b.textContent.replace(/[“”]/g,'')));
+  $('menuBtn').onclick=openMenu;$('menuClose').onclick=closeMenu;$('ov').addEventListener('click',closeMenu);
+  $('menu').querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+  $('fab').onclick=()=>askQ('');
+})();
+
+/* Pages */
+(function(){
+  const sn=document.createElement('div');sn.className='subnav';sn.innerHTML=[...document.querySelectorAll('nav ul li:not(.keep) a')].map(a=>a.outerHTML).join('');document.querySelector('.topbar').appendChild(sn);
+  const H=['today','how','about','faq','contact','services'],T=['spread','intensive'],secs=[...document.querySelectorAll('main>section')].filter(x=>x.id!=='request'),home=secs.filter(x=>!x.id||x.id==='services'||H.includes(x.id)),names=secs.filter(x=>x.id&&x.id!=='services'&&!H.includes(x.id)).map(x=>x.id);
+  function route(){
+    const h=location.hash.slice(1),isH=H.includes(h),id=isH?'home':((h==='tarot'||names.includes(h))?h:'home');
+    secs.forEach(x=>x.classList.remove('on'));
+    if(id==='home')home.forEach(x=>x.classList.add('on'));
+    else(id==='tarot'||T.includes(id)?T:[id]).forEach(k=>document.getElementById(k).classList.add('on'));
+    const cur=isH?'':id==='home'?'#top':'#'+(T.includes(id)?'tarot':id);
+    document.querySelectorAll('nav ul a:not(.cartbtn),.menu a.mi,.subnav a').forEach(a=>{const t=a.getAttribute('href');a.classList.toggle('act',t===cur||t==='#'+h)});
+    if(isH||T.includes(id))document.getElementById(h).scrollIntoView();else window.scrollTo(0,0);
+  }
+  addEventListener('hashchange',route);route();
+})();
+/* Date fields: auto slashes */
+['z1','z2','m1','m2'].forEach(i=>{const e=$(i);e.maxLength=10;e.addEventListener('input',ev=>{const del=(ev.inputType||'').startsWith('delete'),r=e.value.replace(/\D/g,'').slice(0,8);let o=r.slice(0,2);if(r.length>=2&&!(del&&r.length===2))o+='/';if(r.length>2)o+=r.slice(2,4);if(r.length>=4&&!(del&&r.length===4))o+='/';if(r.length>4)o+=r.slice(4);e.value=o})});
+</script>
+</body>
+</html>
