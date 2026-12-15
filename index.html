@@ -527,7 +527,7 @@ const CARDS=[
  ["The Moon","uncertainty and dreams","moon","Not everything is clear yet. Move gently, trust your intuition and avoid big conclusions until the fog lifts."]
 ];
 ["emperor","hierophant","chariot","hangedman","death","devil","tower","moon"].forEach((k,i)=>{CARDS[13+i][4]=k});
-Object.assign(IMG,{emperor:"emperor.PNG",hierophant:"hierophant.PNG",chariot:"chariot.PNG",hangedman:"hangedman.PNG",death:"death.PNG",devil:"devil.PNG",tower:"tower.PNG",moon:"moon.PNG"});
+Object.assign(IMG,{emperor:"emperor.png",hierophant:"hierophant.png",chariot:"chariot.png",hangedman:"hangedman.png",death:"death.png",devil:"devil.png",tower:"tower.png",moon:"moon.png"});
 const svg=k=>`<svg viewBox="0 0 100 100" fill="none" stroke="#0d3040" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${G[k]}</svg>`;
 function imgFail(i){const c=CARDS.find(x=>x[0]===i.alt);i.outerHTML=c?svg(c[2])+'<b>'+c[0]+'</b><i>'+c[1]+'</i>':''}
 const face=c=>(c[4]&&IMG[c[4]])?'<img src="'+IMG[c[4]]+'" alt="'+c[0]+'" onerror="imgFail(this)" style="object-fit:'+'fill'+'">':svg(c[2])+'<b>'+c[0]+'</b><i>'+c[1]+'</i>';
